@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- HOMEPAGE: Separate FR (primary) & EN URLs with hreflang -->
+  <url>
+    <loc>https://proboostagency.com/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-MA" href="https://proboostagency.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://proboostagency.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://proboostagency.com/" />
+    <image:image>
+      <image:loc>https://proboostagency.com/img/og-cover.jpg</image:loc>
+      <image:title>ProBoost Agency — Agence web Marrakech : site web, réseaux sociaux, contenu</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://proboostagency.com/img/logo-proboost-agency.png</image:loc>
+      <image:title>ProBoost Agency Logo</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://proboostagency.com/en/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-MA" href="https://proboostagency.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://proboostagency.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://proboostagency.com/" />
+    <image:image>
+      <image:loc>https://proboostagency.com/img/og-cover.jpg</image:loc>
+      <image:title>ProBoost Agency — Web Agency Marrakech: Websites, Social Media, Content</image:title>
+    </image:image>
+  </url>
+
+  <!-- CORE SERVICE PAGE: Separate FR & EN URLs with hreflang -->
+  <url>
+    <loc>https://proboostagency.com/web-design-marrakech.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-MA" href="https://proboostagency.com/web-design-marrakech.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://proboostagency.com/en/web-design-marrakech.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://proboostagency.com/web-design-marrakech.html" />
+    <image:image>
+      <image:loc>https://proboostagency.com/img/og-cover.jpg</image:loc>
+      <image:title>Création de site web à Marrakech — ProBoost Agency</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://proboostagency.com/en/web-design-marrakech.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-MA" href="https://proboostagency.com/web-design-marrakech.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://proboostagency.com/en/web-design-marrakech.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://proboostagency.com/web-design-marrakech.html" />
+    <image:image>
+      <image:loc>https://proboostagency.com/img/og-cover.jpg</image:loc>
+      <image:title>Web design and website creation in Marrakech — ProBoost Agency</image:title>
+    </image:image>
+  </url>
+
+  <!-- SERVICE PAGES -->
+  <url><loc>https://proboostagency.com/website-creation-morocco.html</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://proboostagency.com/prix-creation-site-web-maroc.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://proboostagency.com/travel-agency-website-morocco.html</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://proboostagency.com/riad-website-marrakech.html</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://proboostagency.com/airbnb-direct-booking-website.html</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://proboostagency.com/hotel-website-morocco.html</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://proboostagency.com/seo-tourisme-maroc.html</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://proboostagency.com/Prix-community-management-maroc.html</loc><lastmod>2026-10-02</lastmod></url>
+
+  <!-- CITY PAGES -->
+  <url><loc>https://proboostagency.com/creation-site-web-azrou.html</loc><lastmod>2026-10-03</lastmod></url>
+  <url><loc>https://proboostagency.com/creation-site-web-ifrane.html</loc><lastmod>2026-10-03</lastmod></url>
+  <url><loc>https://proboostagency.com/creation-site-web-fes.html</loc><lastmod>2026-10-03</lastmod></url>
+
+  <!-- RESTAURANT GUIDES -->
+  <url><loc>https://proboostagency.com/creation-site-web-restaurant-maroc.html</loc><lastmod>2026-10-04</lastmod></url>
+  <url><loc>https://proboostagency.com/creation-site-web-restaurant-marrakech.html</loc><lastmod>2026-10-04</lastmod></url>
+  <url><loc>https://proboostagency.com/creation-site-web-restaurant-agadir.html</loc><lastmod>2026-10-04</lastmod></url>
+  <url><loc>https://proboostagency.com/creation-site-web-restaurant-luxe-marrakech.html</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://proboostagency.com/website-for-restaurant-dubai.html</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://proboostagency.com/restaurant-Marrakech.html</loc></url>
+
+  <!-- BLOG ARTICLES (website creation, prices, SEO) -->
+  <url><loc>https://proboostagency.com/blog.html</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://proboostagency.com/marrakech-website-seo.html</loc><lastmod>2026-10-09</lastmod></url>
+  <url><loc>https://proboostagency.com/reduire-commissions-booking-riad-marrakech.html</loc></url>
+  <url><loc>https://proboostagency.com/creation-site-web-marrakech-prix-services-conseils-2027.html</loc><lastmod>2026-10-19</lastmod></url>
+  <url><loc>https://proboostagency.com/creation-site-internet-marrakech-presence-en-ligne.html</loc><lastmod>2026-10-19</lastmod></url>
+
+  <!-- TOOLS -->
+  <url><loc>https://proboostagency.com/Airbnb-calculateur-maroc.html</loc></url>
+  <url><loc>https://proboostagency.com/Airbnb-calculator-marrakech.html</loc></url>
+  <url><loc>https://proboostagency.com/Direct-booking-savings-calculator.html</loc></url>
+  <url><loc>https://proboostagency.com/google-maps-ranking-checker-marrakech.html</loc></url>
+  <url><loc>https://proboostagency.com/seo-audit-tool.html</loc></url>
+
+  <!-- CASE STUDY + OTHER CONTENT -->
+  <url><loc>https://proboostagency.com/usecase-saharatrail.html</loc></url>
+  <url><loc>https://proboostagency.com/spas.html</loc></url>
+  <url><loc>https://proboostagency.com/Best-Restaurants-Marrakech-2026.html</loc></url>
+  <url><loc>https://proboostagency.com/Best-Place-Invest-Marrakech.html</loc></url>
+  <url><loc>https://proboostagency.com/best-places-to-visit-marrakech-2026.html</loc></url>
+  <url><loc>https://proboostagency.com/3-days-marrakech-itinerary.html</loc></url>
+
+</urlset>

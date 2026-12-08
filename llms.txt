@@ -1,0 +1,35 @@
+# ProBoost Agency
+
+> Web agency in Marrakech, Morocco specializing in high-speed custom websites, direct booking engines, local SEO, social media management, and photo/video content production for riads, travel agencies, restaurants, spas, and local brands in Morocco, Europe, and North America.
+
+## Key Facts
+- Legal/Brand Name: ProBoost Agency
+- Headquarters: Marrakech, Marrakech-Safi 40000, Morocco (31.6295, -7.9811)
+- Service Area: Marrakech (Guéliz, Medina, Hivernage, Palmeraie, Agdal, Sidi Ghanem, Ourika Road), Casablanca, Agadir, Fès, Rabat, Tangier, Essaouira, and international remote clients (Europe & USA).
+- Founded: 2019
+- Languages Supported: French (`fr-MA`), English (`en`), Arabic (`ar`)
+- Accepted Currencies: MAD (DH), EUR (€), USD ($) — multi-currency pricing available on site
+- Average Website Delivery: 3 to 6 weeks
+- Quote Turnaround: Free written quote within 24 hours
+- Contact Phone / WhatsApp: +212 655 956 626 (https://wa.me/212655956626)
+- Contact Email: hello@proboostagency.com
+
+## Primary Pages (Bilingual Architecture)
+- [French Homepage — Agence Web Marrakech](https://proboostagency.com/): Brand overview, services, recent projects, pricing in MAD/EUR/USD, and FAQ.
+- [English Homepage — Web Agency Marrakech](https://proboostagency.com/en/): Full English counterpart linked with `hreflang="en"`.
+- [Création Site Web Marrakech (FR)](https://proboostagency.com/web-design-marrakech.html): Dedicated French service page for custom web design, local SEO, and direct booking in Marrakech.
+- [Web Design Marrakech (EN)](https://proboostagency.com/en/web-design-marrakech.html): Dedicated English service page linked with `hreflang="fr-MA"` / `hreflang="en"`.
+- [Website Creation Pricing Morocco (FR/EN)](https://proboostagency.com/prix-creation-site-web-maroc.html): Transparent package breakdown and interactive website cost estimator.
+
+## Pricing & Offers (Indicative Starting Prices)
+1. Simple Landing Page (Special Offer): From 999 DH (approx. 95 € / $99) — 1 conversion-focused responsive page, WhatsApp button, lead form, SEO basics.
+2. Showcase Website (Up to 5 pages): From 4,500 MAD (approx. 420 € / $450) — Custom UI, mobile-first performance, bilingual FR/EN, Google Business basics.
+3. Website + Local SEO (Business / Tourism Pro): From 9,000 MAD (approx. 850 € / $900) — 10+ pages, local search intent architecture, Schema.org structured data, Search Console tracking.
+4. Direct Booking Website: From 16,000 MAD (approx. 1,500 € / $1,600) — Direct availability calendar and online payment integration for riads, villas, hotels, and tour operators to cut OTA commissions (Booking.com / Airbnb).
+5. Content Production (Personal Brand Engine): 3,500 to 8,500 DH/month (approx. 330–790 € / $350–$850) — 1 filming day = 30 days of reels, vlogs, LinkedIn posts, and brand photography.
+
+## Sector Specialization & Selected Case Studies
+- Direct Booking & Hospitality: [Riad Website Marrakech](https://proboostagency.com/riad-website-marrakech.html), [Reduce Booking.com Commissions](https://proboostagency.com/reduire-commissions-booking-riad-marrakech.html), NAÏA Marrakech, Villa Tanger.
+- Travel Agencies & Tour Operators: [Sahara Trails Case Study](https://proboostagency.com/usecase-saharatrail.html), [Travel Agency Website Morocco](https://proboostagency.com/travel-agency-website-morocco.html).
+- Restaurants & Spas: [Restaurant Websites Marrakech](https://proboostagency.com/creation-site-web-restaurant-marrakech.html), [Spas & Hammams](https://proboostagency.com/spas.html), El Rincón de Juan Carlos.
+- Free Tools & Guides: [Marrakech SEO Guide](https://proboostagency.com/marrakech-website-seo.html), [Airbnb Commission Calculator](https://proboostagency.com/Airbnb-calculateur-maroc.html), [SEO Audit Tool](https://proboostagency.com/seo-audit-tool.html), [Blog](https://proboostagency.com/blog.html).

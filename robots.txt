@@ -1,0 +1,55 @@
+# ═══════════════════════════════════════════════
+# robots.txt — ProBoost Agency
+# https://proboostagency.com/
+# Updated: 2026-12-08
+# ═══════════════════════════════════════════════
+
+# ── All crawlers (default) ───────────────────────
+User-agent: *
+Allow: /
+Allow: /llms.txt
+
+# Block any admin, private or utility paths
+Disallow: /admin/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /cgi-bin/
+Disallow: /*.json$
+Disallow: /search?
+
+# ── Google (main + images + AI search) ───────────
+User-agent: Googlebot
+Allow: /
+Allow: /img/
+
+User-agent: Googlebot-Image
+Allow: /img/
+
+User-agent: Google-Extended
+Allow: /
+
+# ── Bing ─────────────────────────────────────────
+User-agent: Bingbot
+Allow: /
+
+# ── AI Answer & Generative Search Engines (GEO) ──
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# ── Sitemap & AI Summary ─────────────────────────
+Sitemap: https://proboostagency.com/sitemap.xml
