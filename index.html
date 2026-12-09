@@ -382,7 +382,8 @@
       font-size: 11px;
       letter-spacing: .22em;
       text-transform: uppercase;
-      color: var(--blue);
+      color: #FFFFFF;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, .65);
       display: flex;
       align-items: center;
       gap: 14px;
@@ -393,7 +394,7 @@
       content: '';
       width: 36px;
       height: 1px;
-      background: var(--blue)
+      background: #FFFFFF
     }
 
     .hero-headline {
@@ -409,7 +410,23 @@
     }
 
     .hero-headline .ar {
-      color: var(--red)
+      position: relative;
+      display: inline-block;
+      color: #FFFFFF;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, .75);
+      padding-bottom: 10px;
+    }
+
+    .hero-headline .ar::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--red));
+      box-shadow: 0 4px 18px rgba(26, 172, 240, .45);
     }
 
     .hero-headline .ai {
@@ -1944,7 +1961,7 @@ body.menu-open .fab{display:none}
 <div class="hero-overlay"></div><div class="hero-grid"></div><div class="hero-vline"></div>
 <div class="hero-content">
 <div class="hero-eyebrow">Marrakech · Maroc · À distance partout</div>
-<h1 class="hero-headline">ProBoost Agency<br><span class="ab">Agence web Marrakech</span><span class="sub1">Sites web, gestion des réseaux sociaux &amp; création de contenu</span></h1>
+<h1 class="hero-headline">ProBoost Agency<br><span class="ar">Agence web Marrakech</span><span class="sub1">Sites web, gestion des réseaux sociaux &amp; création de contenu</span></h1>
 <div class="hero-bottom">
 <div class="hero-ctas"><a href="#cta" class="btn-p">Devis gratuit</a><a href="#services" class="btn-g">Nos services<svg width="16" height="10" fill="none" viewBox="0 0 16 10" aria-hidden="true"><path d="M10.5 1L15 5.5M15 5.5L10.5 10M15 5.5H1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div>
 </div>
