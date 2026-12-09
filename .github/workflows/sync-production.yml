@@ -34,4 +34,4 @@ jobs:
           git remote add production \
             "https://x-access-token:${TOKEN}@github.com/Oublalilyass/proboost-agency.git"
 
-          git push production HEAD:main
+          git push production HEAD:main --force-with-lease
