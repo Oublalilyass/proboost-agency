@@ -80,8 +80,37 @@ function getEncoded(filePath, mtimeMs, encoding) {
   return buf;
 }
 
+const REDIRECTS = [
+  [/^\/en$/, '/en/'],
+  [/^\/creation-site-web-maroc(\/|\.html)?$/, '/website-creation-morocco.html'],
+  [/^\/website-creation-morocco\/$/, '/website-creation-morocco.html'],
+  [/^\/creation-site-web-marrakech(\/|\.html)?$/, '/web-design-marrakech.html'],
+  [/^\/website-creation-marrakech(\/|\.html)?$/, '/en/web-design-marrakech.html'],
+  [/^\/blog\/creation-site-web-marrakech$/, '/Creation-site-web-marrakech.html'],
+  [/^\/blog-creation-site-web-marrakech(\.html)?$/, '/Création-Site-Web-Marrakech.html'],
+  [/^\/creation-site-web-marrakech-referencement-naturel-seo(\.html)?$/, '/marrakech-website-seo.html'],
+  [/^\/seo-tourism-morocco(\.html)?$/, '/seo-tourisme-maroc.html'],
+  [/^\/calculateur-airbnb-maroc(\.html)?$/, '/Airbnb-calculateur-maroc.html'],
+  [/^\/airbnb-revenue-calculator-marrakech(\.html)?$/, '/Airbnb-calculator-marrakech.html'],
+  [/^\/marrakech-airbnb-benchmark(\.html)?$/, '/Marrakech-Airbnb-benchmark.html'],
+  [/^\/digital-marketing-agency-marrakech(\.html)?$/, '/Digital-marketing-agency-marrakech.html'],
+  [/^\/local-seo-marrakech-checklist(\.html)?$/, '/Local-seo-marrakech-checklist.html'],
+  [/^\/direct-booking-savings-calculator(\.html)?$/, '/Direct-booking-savings-calculator.html'],
+  [/^\/personal-branding-marrakech(\.html)?$/, '/Personal-Branding-Marrakech.html'],
+  [/^\/social-media-management-marrakech(\.html)?$/, '/Social-media-management-marrakech.html'],
+  [/^\/prix-community-management-maroc(\.html)?$/, '/Prix-community-management-maroc.html'],
+];
+
 app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+
+  const qIdx = req.originalUrl.indexOf('?');
+  const qs = qIdx !== -1 ? req.originalUrl.slice(qIdx) : '';
+  for (const [pattern, target] of REDIRECTS) {
+    if (pattern.test(req.path)) {
+      return res.redirect(301, encodeURI(target) + qs);
+    }
+  }
 
   const resolved = resolveSafeFile(req.path);
   if (!resolved) return next();

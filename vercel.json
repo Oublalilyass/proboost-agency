@@ -20,6 +20,86 @@
       "headers": { "Location": "/en/" }
     },
     {
+      "src": "^/creation-site-web-maroc(/|\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/website-creation-morocco.html" }
+    },
+    {
+      "src": "^/website-creation-morocco/$",
+      "status": 301,
+      "headers": { "Location": "/website-creation-morocco.html" }
+    },
+    {
+      "src": "^/creation-site-web-marrakech(/|\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/web-design-marrakech.html" }
+    },
+    {
+      "src": "^/website-creation-marrakech(/|\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/en/web-design-marrakech.html" }
+    },
+    {
+      "src": "^/blog/creation-site-web-marrakech$",
+      "status": 301,
+      "headers": { "Location": "/Creation-site-web-marrakech.html" }
+    },
+    {
+      "src": "^/blog-creation-site-web-marrakech(\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/Création-Site-Web-Marrakech.html" }
+    },
+    {
+      "src": "^/creation-site-web-marrakech-referencement-naturel-seo(\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/marrakech-website-seo.html" }
+    },
+    {
+      "src": "^/seo-tourism-morocco(\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/seo-tourisme-maroc.html" }
+    },
+    {
+      "src": "^/calculateur-airbnb-maroc(\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/Airbnb-calculateur-maroc.html" }
+    },
+    {
+      "src": "^/airbnb-revenue-calculator-marrakech(\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/Airbnb-calculator-marrakech.html" }
+    },
+    {
+      "src": "^/marrakech-airbnb-benchmark(\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/Marrakech-Airbnb-benchmark.html" }
+    },
+    {
+      "src": "^/digital-marketing-agency-marrakech(\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/Digital-marketing-agency-marrakech.html" }
+    },
+    {
+      "src": "^/local-seo-marrakech-checklist(\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/Local-seo-marrakech-checklist.html" }
+    },
+    {
+      "src": "^/direct-booking-savings-calculator(\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/Direct-booking-savings-calculator.html" }
+    },
+    {
+      "src": "^/personal-branding-marrakech(\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/Personal-Branding-Marrakech.html" }
+    },
+    {
+      "src": "^/social-media-management-marrakech(\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/Social-media-management-marrakech.html" }
+    },
+    {
       "src": "^/prix-community-management-maroc(\\.html)?$",
       "status": 301,
       "headers": { "Location": "/Prix-community-management-maroc.html" }
