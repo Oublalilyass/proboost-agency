@@ -20,7 +20,6 @@
 - [English Homepage — Web Agency Marrakech](https://proboostagency.com/en/): Full English counterpart linked with `hreflang="en"`.
 - [Création Site Web Marrakech (FR)](https://proboostagency.com/web-design-marrakech.html): Dedicated French service page for custom web design, local SEO, and direct booking in Marrakech.
 - [Web Design & Website Creation Marrakech (EN)](https://proboostagency.com/en/web-design-marrakech.html): Dedicated English service page linked with `hreflang="fr-MA"` / `hreflang="en"`.
-- [Agence Web Marrakech (FR)](https://proboostagency.com/agence-web-marrakech.html): Complete Marrakech web agency guide, checklist, and service overview.
 - [Création de Site Web au Maroc (FR)](https://proboostagency.com/website-creation-morocco.html): Dedicated French Morocco-wide website creation pillar page.
 - [Website Creation Morocco (EN)](https://proboostagency.com/website-creation-morocco-en.html): Dedicated English Morocco-wide website creation pillar page linked with `hreflang="en"`.
 - [Website Creation Pricing Morocco (FR/EN)](https://proboostagency.com/prix-creation-site-web-maroc.html): Transparent package breakdown and interactive website cost estimator in MAD.

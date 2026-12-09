@@ -82,6 +82,7 @@ function getEncoded(filePath, mtimeMs, encoding) {
 
 const REDIRECTS = [
   [/^\/en$/, '/en/'],
+  [/^\/agence-web-marrakech(\.html)?$/, 'https://proboostagency.com/'],
   [/^\/creation-site-web-maroc(\/|\.html)?$/, '/website-creation-morocco.html'],
   [/^\/website-creation-morocco\/$/, '/website-creation-morocco.html'],
   [/^\/creation-site-web-marrakech(\/|\.html)?$/, '/web-design-marrakech.html'],

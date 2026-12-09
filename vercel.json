@@ -20,6 +20,11 @@
       "headers": { "Location": "/en/" }
     },
     {
+      "src": "^/agence-web-marrakech(\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "https://proboostagency.com/" }
+    },
+    {
       "src": "^/creation-site-web-maroc(/|\\.html)?$",
       "status": 301,
       "headers": { "Location": "/website-creation-morocco.html" }
