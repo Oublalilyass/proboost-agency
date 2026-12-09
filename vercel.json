@@ -1,0 +1,48 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "builds": [
+    { "src": "img/**", "use": "@vercel/static" },
+    { "src": "en/**", "use": "@vercel/static" },
+    { "src": "*.html", "use": "@vercel/static" },
+    { "src": "*.xml", "use": "@vercel/static" },
+    { "src": "*.txt", "use": "@vercel/static" }
+  ],
+  "routes": [
+    {
+      "src": "^/img/(.*)$",
+      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+      "continue": true
+    },
+    {
+      "src": "^/en$",
+      "status": 301,
+      "headers": { "Location": "/en/" }
+    },
+    {
+      "src": "^/prix-community-management-maroc(\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/Prix-community-management-maroc.html" }
+    },
+    {
+      "src": "^/en/$",
+      "headers": { "Cache-Control": "no-cache" },
+      "dest": "/en/index.html"
+    },
+    {
+      "src": "^/$",
+      "headers": { "Cache-Control": "no-cache" },
+      "dest": "/index.html"
+    },
+    {
+      "src": "^/(.*\\.html)$",
+      "headers": { "Cache-Control": "no-cache" },
+      "continue": true
+    },
+    { "handle": "filesystem" },
+    {
+      "src": "^/((?:[^/.]+/)*[^/.]+)$",
+      "dest": "/$1.html"
+    }
+  ]
+}

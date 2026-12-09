@@ -6,7 +6,7 @@ const zlib = require('zlib');
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
-const ROOT = __dirname;
+const ROOT = fs.existsSync(path.join(__dirname, 'index.html')) ? __dirname : process.cwd();
 
 app.disable('x-powered-by');
 
@@ -44,11 +44,11 @@ function resolveSafeFile(reqPath) {
 
   try {
     const st = fs.statSync(candidate);
-    if (st.isFile()) return { filePath: candidate, stat: st };
+    if (st.isFile()) return { filePath: candidate, stat: st, redirectDir: false };
     if (st.isDirectory()) {
       const idx = path.join(candidate, 'index.html');
       const idxSt = fs.statSync(idx);
-      if (idxSt.isFile()) return { filePath: idx, stat: idxSt };
+      if (idxSt.isFile()) return { filePath: idx, stat: idxSt, redirectDir: !reqPath.endsWith('/') };
     }
   } catch (_) {}
 
@@ -56,7 +56,7 @@ function resolveSafeFile(reqPath) {
     const htmlCandidate = candidate + '.html';
     try {
       const st = fs.statSync(htmlCandidate);
-      if (st.isFile()) return { filePath: htmlCandidate, stat: st };
+      if (st.isFile()) return { filePath: htmlCandidate, stat: st, redirectDir: false };
     } catch (_) {}
   }
 
@@ -85,6 +85,12 @@ app.use((req, res, next) => {
 
   const resolved = resolveSafeFile(req.path);
   if (!resolved) return next();
+
+  if (resolved.redirectDir) {
+    const qIdx = req.originalUrl.indexOf('?');
+    const qs = qIdx !== -1 ? req.originalUrl.slice(qIdx) : '';
+    return res.redirect(301, req.path + '/' + qs);
+  }
 
   const { filePath, stat } = resolved;
   const ext = path.extname(filePath).toLowerCase();
@@ -123,11 +129,15 @@ app.use((req, res, next) => {
 
   res.setHeader('Content-Length', stat.size);
   if (req.method === 'HEAD') return res.status(200).end();
-  return res.sendFile(filePath);
+  return fs.createReadStream(filePath).pipe(res);
 });
 
 app.use(express.static(ROOT, { extensions: ['html'] }));
 
-app.listen(PORT, HOST, () => {
-  console.log(`Static server listening at http://${HOST}:${PORT}`);
-});
+module.exports = app;
+
+if (require.main === module) {
+  app.listen(PORT, HOST, () => {
+    console.log(`Static server listening at http://${HOST}:${PORT}`);
+  });
+}
