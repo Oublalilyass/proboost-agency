@@ -1,3 +1,4 @@
+
 name: Sync to Production
 
 on:
@@ -34,4 +35,10 @@ jobs:
           git remote add production \
             "https://x-access-token:${TOKEN}@github.com/Oublalilyass/proboost-agency.git"
 
-          git push production HEAD:main --force-with-lease
+          # Fetch the latest production branch
+          git fetch production main
+
+          # Safely overwrite production with source main
+          git push \
+            --force-with-lease=refs/heads/main:$(git rev-parse FETCH_HEAD) \
+            production HEAD:main
