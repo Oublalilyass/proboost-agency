@@ -382,19 +382,25 @@
       font-size: 11px;
       letter-spacing: .22em;
       text-transform: uppercase;
-      color: #FFFFFF;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, .65);
+      color: rgba(255, 255, 255, .6);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, .85);
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 16px
+      margin-bottom: 16px;
+      font-weight: 600;
     }
+
+    .hero-eyebrow .ey-b { color: var(--blue); }
+    .hero-eyebrow .ey-r { color: #FF5547; }
+    .hero-eyebrow .ey-w { color: #FFFFFF; }
 
     .hero-eyebrow::before {
       content: '';
       width: 36px;
-      height: 1px;
-      background: #FFFFFF
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--red));
     }
 
     .hero-headline {
@@ -1960,7 +1966,7 @@ body.menu-open .fab{display:none}
 <div class="hero-img"><picture><img src="../img/hero-team.webp" srcset="../img/hero-team-sm.webp 840w, ../img/hero-team.webp 1600w" sizes="100vw" alt="ProBoost Agency team, web agency in Marrakech" width="1600" height="1083" fetchpriority="high" decoding="sync"></picture></div>
 <div class="hero-overlay"></div><div class="hero-grid"></div><div class="hero-vline"></div>
 <div class="hero-content">
-<div class="hero-eyebrow">Marrakech · Morocco · Remote worldwide</div>
+<div class="hero-eyebrow"><span class="ey-b">Marrakech</span> · <span class="ey-r">Morocco</span> · <span class="ey-w">Remote worldwide</span></div>
 <h1 class="hero-headline">ProBoost Agency<br><span class="ar">Web agency Marrakech</span><span class="sub1">Websites, social media management &amp; content creation</span></h1>
 <div class="hero-bottom">
 <div class="hero-ctas"><a href="#cta" class="btn-p">Get a free quote</a><a href="#services" class="btn-g">Our services<svg width="16" height="10" fill="none" viewBox="0 0 16 10" aria-hidden="true"><path d="M10.5 1L15 5.5M15 5.5L10.5 10M15 5.5H1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div>
