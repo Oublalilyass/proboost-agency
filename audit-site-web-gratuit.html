@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Audit de Site Web Gratuit au Maroc : Votre Score sur 100 | ProBoost Agency Marrakech</title>
-    <meta name="description" content="Testez gratuitement la performance, le SEO, le mobile et la conversion de votre site web (riads, hôtels, restaurants, agences). Rapport immédiat en ligne par ProBoost Agency Marrakech.">
+    <meta name="description" content="Testez gratuitement la performance, le SEO, le mobile et la conversion de votre site web (riads, hôtels, restaurants). Rapport immédiat en ligne par ProBoost Agency Marrakech.">
     <meta property="og:title" content="Audit de Site Web Gratuit au Maroc | ProBoost Agency">
     <meta property="og:description" content="Analysez la vitesse, le SEO Google, le mobile et la conversion de votre site web en 30 secondes.">
     <meta property="og:type" content="article">
@@ -34,7 +34,8 @@
           "provider": {
             "@type": "Organization",
             "name": "ProBoost Agency",
-            "url": "https://proboostagency.com"
+            "url": "https://proboostagency.com",
+            "logo": "https://proboostagency.com/img/logo-proboost-agency.png"
           }
         },
         {
@@ -50,7 +51,7 @@
             "name": "ProBoost Agency",
             "logo": {
               "@type": "ImageObject",
-              "url": "https://proboostagency.com/img/logo.png"
+              "url": "https://proboostagency.com/img/logo-proboost-agency.png"
             }
           },
           "mainEntityOfPage": "https://proboostagency.com/audit-site-web-gratuit.html"
@@ -81,14 +82,29 @@
     </script>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Bebas+Neue&display=swap');
+        
+        :root {
+            --blue: #1AACF0;
+            --red: #F03C2E;
+            --dark: #080808;
+            --darker: #040404;
+            --mid: #111111;
+            --light: #F5F2EC;
+            --border: rgba(255,255,255,0.08);
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0b0f19;
-            color: #f1f5f9;
+            background: linear-gradient(160deg, #080808 0%, #0d1a2e 35%, #040f1e 65%, #080808 100%);
+            background-attachment: fixed;
+            color: var(--light);
         }
         .font-mono-num {
             font-family: 'JetBrains Mono', monospace;
+        }
+        .font-bebas {
+            font-family: 'Bebas Neue', sans-serif;
         }
         @media print {
             body { background: #ffffff !important; color: #000000 !important; }
@@ -99,32 +115,31 @@
         .print-only { display: none; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-black">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#1AACF0] selection:text-white">
 
     <!-- Header -->
-    <header class="sticky top-0 z-50 bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800">
+    <header class="sticky top-0 z-50 bg-[#080808]/95 backdrop-blur-md border-b border-[rgba(255,255,255,0.08)]">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
             <a href="https://proboostagency.com" class="flex items-center gap-3 text-xl font-extrabold tracking-tight text-white shrink-0">
-                <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-300 flex items-center justify-center text-black font-black text-lg shadow-lg shadow-amber-500/20">PB</span>
-                <span>ProBoost <span class="text-amber-400 font-medium">Agency</span></span>
+                <img src="img/logo-proboost-agency.png" alt="ProBoost Agency Logo" class="h-9 w-auto" width="110" height="40" onerror="this.onerror=null;this.src='img/logo.png'">
             </a>
             
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                <a href="https://proboostagency.com" class="hover:text-amber-400 transition-colors whitespace-nowrap">Accueil</a>
-                <a href="#outil-audit" class="hover:text-amber-400 transition-colors whitespace-nowrap text-amber-400 font-semibold">Outil d'Audit Gratuit</a>
-                <a href="#article-blog" class="hover:text-amber-400 transition-colors whitespace-nowrap">Guide &amp; Blog SEO</a>
-                <a href="https://wa.me/212655956626" target="_blank" class="hover:text-amber-400 transition-colors whitespace-nowrap">Contact</a>
+            <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-widest text-slate-300">
+                <a href="https://proboostagency.com" class="hover:text-[#1AACF0] transition-colors whitespace-nowrap">Accueil</a>
+                <a href="#outil-audit" class="hover:text-[#1AACF0] transition-colors whitespace-nowrap text-[#1AACF0] font-semibold">Outil d'Audit</a>
+                <a href="https://proboostagency.com/blog.html" class="hover:text-[#1AACF0] transition-colors whitespace-nowrap">Blog SEO</a>
+                <a href="https://wa.me/212655956626" target="_blank" class="hover:text-[#1AACF0] transition-colors whitespace-nowrap">Contact</a>
             </nav>
 
             <div class="flex items-center gap-4 shrink-0">
                 <!-- Language Switcher -->
-                <div class="flex items-center bg-slate-900 border border-slate-800 rounded-lg p-1 text-xs font-semibold">
-                    <button onclick="setLang('fr')" id="btn-fr" class="px-2.5 py-1 rounded bg-amber-500 text-black transition-all">FR</button>
+                <div class="flex items-center bg-[#111111] border border-[rgba(255,255,255,0.08)] rounded-lg p-1 text-xs font-semibold">
+                    <button onclick="setLang('fr')" id="btn-fr" class="px-2.5 py-1 rounded bg-[#1AACF0] text-white transition-all">FR</button>
                     <button onclick="setLang('en')" id="btn-en" class="px-2.5 py-1 rounded text-slate-400 hover:text-white transition-all">EN</button>
                     <button onclick="setLang('ar')" id="btn-ar" class="px-2.5 py-1 rounded text-slate-400 hover:text-white transition-all">عربي</button>
                 </div>
                 
-                <a href="https://wa.me/212655956626?text=Bonjour%20ProBoost,%20je%20souhaite%20discuter%20de%20mon%20site%20web" target="_blank" class="hidden sm:inline-flex px-4 py-2.5 text-xs font-bold text-black bg-amber-400 hover:bg-amber-300 rounded-xl transition-all shadow-lg shadow-amber-400/20 whitespace-nowrap items-center gap-2">
+                <a href="https://wa.me/212655956626?text=Bonjour%20ProBoost,%20je%20souhaite%20discuter%20de%20mon%20site%20web" target="_blank" class="hidden sm:inline-flex px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-[#1AACF0] hover:bg-[#F03C2E] rounded-none transition-all shadow-lg shadow-[#1AACF0]/20 whitespace-nowrap items-center gap-2">
                     <i class="fab fa-whatsapp text-sm"></i> WhatsApp Expert
                 </a>
             </div>
@@ -135,17 +150,17 @@
     <main class="flex-grow">
 
         <!-- Hero & Audit Tool Section -->
-        <section id="outil-audit" class="relative py-20 px-6 overflow-hidden bg-gradient-to-b from-[#0b0f19] via-[#111827] to-[#0b0f19]">
-            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
+        <section id="outil-audit" class="relative py-20 px-6 overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#1AACF0_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
             
             <div class="max-w-4xl mx-auto text-center relative z-10">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold mb-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1AACF0]/10 border border-[#1AACF0]/30 text-[#1AACF0] text-xs font-semibold uppercase tracking-wider mb-6">
                     <i class="fa-solid fa-bolt-lightning"></i> <span data-i18n="badge_text">Diagnostic instantané en 30 secondes · 100% Gratuit</span>
                 </div>
                 
                 <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
                     <span data-i18n="hero_title_1">Audit de site web gratuit</span> <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500" data-i18n="hero_title_2">au Maroc &amp; à Marrakech</span>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#1AACF0] via-cyan-200 to-white" data-i18n="hero_title_2">au Maroc &amp; à Marrakech</span>
                 </h1>
                 
                 <p class="text-lg text-slate-300 mb-10 max-w-2xl mx-auto" data-i18n="hero_subtitle">
@@ -153,7 +168,7 @@
                 </p>
 
                 <!-- Audit Form Box -->
-                <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-xl text-left">
+                <div class="bg-[#111111]/90 border border-[rgba(255,255,255,0.08)] rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-xl text-left">
                     <form id="audit-form" onsubmit="startAudit(event)" class="space-y-4">
                         <div class="flex flex-col md:flex-row gap-3">
                             <div class="relative flex-grow">
@@ -161,33 +176,33 @@
                                     <i class="fa-solid fa-globe"></i>
                                 </div>
                                 <input type="text" id="target-url" required placeholder="https://votre-site.com ou monriadmarrakech.com" 
-                                    class="w-full pl-11 pr-4 py-4 bg-slate-950 border border-slate-800 rounded-2xl text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-base font-medium">
+                                    class="w-full pl-11 pr-4 py-4 bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-2xl text-white placeholder-slate-500 focus:outline-none focus:border-[#1AACF0] focus:ring-2 focus:ring-[#1AACF0]/20 text-base font-medium">
                             </div>
-                            <button type="submit" id="submit-btn" class="px-8 py-4 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded-2xl transition-all shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2 whitespace-nowrap text-base">
+                            <button type="submit" id="submit-btn" class="px-8 py-4 bg-[#1AACF0] hover:bg-[#F03C2E] text-white font-bold uppercase tracking-wider rounded-2xl transition-all shadow-xl shadow-[#1AACF0]/20 flex items-center justify-center gap-2 whitespace-nowrap text-sm">
                                 <span data-i18n="analyze_btn">Analyser mon site</span> <i class="fa-solid fa-arrow-right"></i>
                             </button>
                         </div>
                         
                         <!-- Competitor Toggle (Advanced Feature) -->
                         <div class="pt-2">
-                            <button type="button" onclick="toggleCompetitorInput()" class="text-xs text-amber-400 hover:underline flex items-center gap-1.5 font-medium">
+                            <button type="button" onclick="toggleCompetitorInput()" class="text-xs text-[#1AACF0] hover:underline flex items-center gap-1.5 font-medium">
                                 <i class="fa-solid fa-code-compare"></i> <span data-i18n="compare_toggle">Comparer avec un concurrent (optionnel)</span>
                             </button>
                             <div id="competitor-container" class="hidden mt-3">
                                 <input type="text" id="competitor-url" placeholder="https://site-concurrent.com" 
-                                    class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 text-sm">
+                                    class="w-full px-4 py-3 bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-[#1AACF0] text-sm">
                             </div>
                         </div>
                     </form>
 
                     <!-- Animated Progress Status (Hidden initially) -->
-                    <div id="progress-box" class="hidden mt-8 pt-8 border-t border-slate-800 space-y-4">
+                    <div id="progress-box" class="hidden mt-8 pt-8 border-t border-[rgba(255,255,255,0.08)] space-y-4">
                         <div class="flex items-center justify-between text-sm">
-                            <span id="progress-status-text" class="text-amber-400 font-semibold animate-pulse" data-i18n="prog_init">Initialisation de l'analyse PSI v5 &amp; serveurs...</span>
+                            <span id="progress-status-text" class="text-[#1AACF0] font-semibold animate-pulse" data-i18n="prog_init">Initialisation de l'analyse PSI v5 &amp; serveurs...</span>
                             <span id="progress-percent" class="font-mono-num font-bold text-white">0%</span>
                         </div>
-                        <div class="w-full bg-slate-950 rounded-full h-2.5 overflow-hidden">
-                            <div id="progress-bar" class="bg-gradient-to-r from-amber-500 to-amber-300 h-2.5 rounded-full transition-all duration-300 w-0"></div>
+                        <div class="w-full bg-[#080808] rounded-full h-2.5 overflow-hidden border border-[rgba(255,255,255,0.08)]">
+                            <div id="progress-bar" class="bg-gradient-to-r from-[#1AACF0] to-[#F03C2E] h-2.5 rounded-full transition-all duration-300 w-0"></div>
                         </div>
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-2 pt-2 text-xs text-slate-400">
                             <div id="step-1" class="flex items-center gap-2"><i class="fa-regular fa-circle text-slate-600"></i> <span data-i18n="step_1">Connexion &amp; Sécurité</span></div>
@@ -204,8 +219,8 @@
         <section id="results-dashboard" class="hidden py-16 px-6 max-w-7xl mx-auto space-y-12">
             
             <!-- Top Summary Card -->
-            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="bg-[#111111] border border-[rgba(255,255,255,0.08)] rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-[#1AACF0]/5 rounded-full blur-3xl pointer-events-none"></div>
                 
                 <div class="flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
                     <div class="space-y-4 text-center lg:text-left">
@@ -217,28 +232,28 @@
                             Votre score global reflète la capacité de votre site à convertir les visiteurs en clients directs (sans commissions OTA).
                         </p>
                         <div class="flex flex-wrap gap-4 justify-center lg:justify-start pt-2">
-                            <button onclick="openPdfModal()" class="px-5 py-3 bg-amber-500 hover:bg-amber-400 text-black font-bold rounded-xl transition-all text-sm flex items-center gap-2 shadow-lg shadow-amber-500/20">
+                            <button onclick="openPdfModal()" class="px-5 py-3 bg-[#1AACF0] hover:bg-[#F03C2E] text-white font-bold uppercase tracking-wider rounded-xl transition-all text-xs flex items-center gap-2 shadow-lg shadow-[#1AACF0]/20">
                                 <i class="fa-solid fa-file-pdf"></i> <span data-i18n="btn_pdf">Télécharger le Rapport PDF Pro</span>
                             </button>
-                            <button onclick="shareWhatsApp()" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl transition-all text-sm flex items-center gap-2 shadow-lg shadow-emerald-600/20">
+                            <button onclick="shareWhatsApp()" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold uppercase tracking-wider rounded-xl transition-all text-xs flex items-center gap-2 shadow-lg shadow-emerald-600/20">
                                 <i class="fab fa-whatsapp"></i> <span data-i18n="btn_wa">Envoyer sur WhatsApp</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- Circular Global Score -->
-                    <div class="flex flex-col items-center justify-center bg-slate-950 border border-slate-800 p-8 rounded-3xl shadow-inner shrink-0">
+                    <div class="flex flex-col items-center justify-center bg-[#080808] border border-[rgba(255,255,255,0.08)] p-8 rounded-3xl shadow-inner shrink-0">
                         <div class="relative w-40 h-40 flex items-center justify-center">
                             <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
                                 <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="8" class="text-slate-800" fill="transparent"></circle>
-                                <circle id="score-circle-progress" cx="50" cy="50" r="42" stroke="currentColor" stroke-width="8" class="text-amber-500 transition-all duration-1000" fill="transparent" stroke-dasharray="264" stroke-dashoffset="100" stroke-linecap="round"></circle>
+                                <circle id="score-circle-progress" cx="50" cy="50" r="42" stroke="currentColor" stroke-width="8" class="text-[#1AACF0] transition-all duration-1000" fill="transparent" stroke-dasharray="264" stroke-dashoffset="100" stroke-linecap="round"></circle>
                             </svg>
                             <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
                                 <span id="global-score-val" class="text-4xl font-black text-white font-mono-num">0</span>
                                 <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">/ 100</span>
                             </div>
                         </div>
-                        <span id="global-score-label" class="mt-4 text-xs font-bold px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-amber-400">Analyse en cours</span>
+                        <span id="global-score-label" class="mt-4 text-xs font-bold px-3 py-1 rounded-full bg-[#111111] border border-[rgba(255,255,255,0.08)] text-[#1AACF0]">Analyse en cours</span>
                     </div>
                 </div>
             </div>
@@ -246,7 +261,7 @@
             <!-- Six Category Cards Grid -->
             <div>
                 <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                    <i class="fa-solid fa-chart-pie text-amber-400"></i> <span data-i18n="cat_heading">Les 6 piliers de performance de votre site</span>
+                    <i class="fa-solid fa-chart-pie text-[#1AACF0]"></i> <span data-i18n="cat_heading">Les 6 piliers de performance de votre site</span>
                 </h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="categories-grid">
                     <!-- Categories injected via JS -->
@@ -254,9 +269,9 @@
             </div>
 
             <!-- Competitor Comparison Side-by-Side (If triggered) -->
-            <div id="competitor-section" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-xl">
+            <div id="competitor-section" class="hidden bg-[#111111] border border-[rgba(255,255,255,0.08)] rounded-3xl p-8 shadow-xl">
                 <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
-                    <i class="fa-solid fa-code-compare text-amber-400"></i> <span data-i18n="comp_heading">Comparatif Direct avec votre Concurrent</span>
+                    <i class="fa-solid fa-code-compare text-[#1AACF0]"></i> <span data-i18n="comp_heading">Comparatif Direct avec votre Concurrent</span>
                 </h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="competitor-results-grid">
                     <!-- Competitor comparison data -->
@@ -264,9 +279,9 @@
             </div>
 
             <!-- Tourism Readiness Checklist -->
-            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-xl">
+            <div class="bg-[#111111] border border-[rgba(255,255,255,0.08)] rounded-3xl p-8 shadow-xl">
                 <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-3">
-                    <i class="fa-solid fa-umbrella-beach text-amber-400"></i> <span data-i18n="tourism_heading">Indice de Préparation Touristique (Riads, Hôtels, Restaurants)</span>
+                    <i class="fa-solid fa-umbrella-beach text-[#1AACF0]"></i> <span data-i18n="tourism_heading">Indice de Préparation Touristique (Riads, Hôtels, Restaurants)</span>
                 </h3>
                 <p class="text-slate-400 text-sm mb-6" data-i18n="tourism_sub">Les éléments indispensables pour capter les touristes étrangers à Marrakech et au Maroc.</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="tourism-checklist">
@@ -275,9 +290,9 @@
             </div>
 
             <!-- Top 5 Priorities -->
-            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-xl">
+            <div class="bg-[#111111] border border-[rgba(255,255,255,0.08)] rounded-3xl p-8 shadow-xl">
                 <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
-                    <i class="fa-solid fa-list-check text-amber-400"></i> <span data-i18n="priorities_heading">Top 5 des Priorités d'Optimisation</span>
+                    <i class="fa-solid fa-list-check text-[#1AACF0]"></i> <span data-i18n="priorities_heading">Top 5 des Priorités d'Optimisation</span>
                 </h3>
                 <div class="space-y-4" id="priorities-list">
                     <!-- Priorities injected via JS -->
@@ -286,10 +301,10 @@
         </section>
 
         <!-- Blog Article & Guide Section (SEO Optimized, 800-1000 words) -->
-        <section id="article-blog" class="py-20 px-6 max-w-4xl mx-auto border-t border-slate-800 mt-16">
+        <section id="article-blog" class="py-20 px-6 max-w-4xl mx-auto border-t border-[rgba(255,255,255,0.08)] mt-16">
             <div class="space-y-8">
                 <div class="text-center space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1AACF0]/10 border border-[#1AACF0]/30 text-[#1AACF0] text-xs font-semibold uppercase tracking-wider">
                         <span>Guide Expert 2026</span> <span aria-hidden="true">·</span> <span>Lecture 7 min</span>
                     </div>
                     <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
@@ -333,15 +348,15 @@
                         Le score délivré par notre outil se lit selon trois paliers clairs :
                     </p>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
-                        <div class="bg-slate-900 border border-red-500/30 p-6 rounded-2xl">
+                        <div class="bg-[#111111] border border-red-500/30 p-6 rounded-2xl">
                             <span class="text-red-400 font-bold text-lg">0 à 49 / 100</span>
                             <p class="text-sm text-slate-400 mt-2"><strong>Critique :</strong> Votre site perd des clients chaque jour et souffre de lourdes pénalités techniques sur Google.</p>
                         </div>
-                        <div class="bg-slate-900 border border-amber-500/30 p-6 rounded-2xl">
-                            <span class="text-amber-400 font-bold text-lg">50 à 79 / 100</span>
+                        <div class="bg-[#111111] border border-[#1AACF0]/30 p-6 rounded-2xl">
+                            <span class="text-[#1AACF0] font-bold text-lg">50 à 79 / 100</span>
                             <p class="text-sm text-slate-400 mt-2"><strong>Moyen :</strong> Le site fonctionne mais présente des optimisations urgentes à réaliser pour concurrencer les leaders.</p>
                         </div>
-                        <div class="bg-slate-900 border border-emerald-500/30 p-6 rounded-2xl">
+                        <div class="bg-[#111111] border border-emerald-500/30 p-6 rounded-2xl">
                             <span class="text-emerald-400 font-bold text-lg">80 à 100 / 100</span>
                             <p class="text-sm text-slate-400 mt-2"><strong>Excellent :</strong> Votre plateforme est ultra-rapide, parfaitement référencée et taillée pour maximiser vos réservations directes.</p>
                         </div>
@@ -354,18 +369,18 @@
                 </div>
 
                 <!-- FAQ Section -->
-                <div class="border-t border-slate-800 pt-12 space-y-6">
+                <div class="border-t border-[rgba(255,255,255,0.08)] pt-12 space-y-6">
                     <h3 class="text-2xl font-bold text-white">Questions Fréquentes (FAQ)</h3>
                     <div class="space-y-4">
-                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                        <div class="bg-[#111111] border border-[rgba(255,255,255,0.08)] rounded-2xl p-6">
                             <h4 class="font-bold text-white mb-2">L'audit est-il réellement gratuit ?</h4>
                             <p class="text-sm text-slate-300">Oui, l'analyse complète de votre site et l'affichage des 6 catégories de scores sont entièrement gratuits et instantanés.</p>
                         </div>
-                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                        <div class="bg-[#111111] border border-[rgba(255,255,255,0.08)] rounded-2xl p-6">
                             <h4 class="font-bold text-white mb-2">Combien de temps prend l'analyse ?</h4>
                             <p class="text-sm text-slate-300">Environ 15 à 30 secondes, le temps que nos serveurs interrogent l'API Google PageSpeed Insights et testent vos balises.</p>
                         </div>
-                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                        <div class="bg-[#111111] border border-[rgba(255,255,255,0.08)] rounded-2xl p-6">
                             <h4 class="font-bold text-white mb-2">Comment ProBoost Agency peut m'aider à améliorer mon score ?</h4>
                             <p class="text-sm text-slate-300">Nous corrigeons les erreurs techniques, accélérons le chargement des images, configurons les données structurées JSON-LD et optimisons votre SEO à Marrakech.</p>
                         </div>
@@ -377,69 +392,66 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-950 border-t border-slate-800 py-12 px-6 text-sm text-slate-400">
+    <footer class="bg-[#040404] border-t border-[rgba(255,255,255,0.08)] py-12 px-6 text-sm text-slate-400">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
             <div class="space-y-4">
-                <div class="flex items-center gap-3 text-lg font-bold text-white">
-                    <span class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-black text-sm">PB</span>
-                    <span>ProBoost Agency</span>
-                </div>
+                <img src="img/logo-proboost-agency.png" alt="ProBoost Agency Logo" class="h-8 w-auto" width="100" height="36" onerror="this.onerror=null;this.src='img/logo.png'">
                 <p class="text-xs text-slate-400">
                     L'agence web de référence à Marrakech pour les riads, hôtels, restaurants et entreprises ambitieuses.
                 </p>
             </div>
             <div>
-                <h4 class="font-bold text-white mb-3">Navigation</h4>
+                <h4 class="font-bold text-white mb-3 text-xs uppercase tracking-wider">Navigation</h4>
                 <ul class="space-y-2 text-xs">
-                    <li><a href="https://proboostagency.com" class="hover:text-amber-400">Accueil</a></li>
-                    <li><a href="#outil-audit" class="hover:text-amber-400">Outil d'Audit Gratuit</a></li>
-                    <li><a href="#article-blog" class="hover:text-amber-400">Guide SEO &amp; Blog</a></li>
-                    <li><a href="https://proboostagency.com/web-design-marrakech.html" class="hover:text-amber-400">Création Site Web</a></li>
+                    <li><a href="https://proboostagency.com" class="hover:text-[#1AACF0]">Accueil</a></li>
+                    <li><a href="#outil-audit" class="hover:text-[#1AACF0]">Outil d'Audit Gratuit</a></li>
+                    <li><a href="https://proboostagency.com/blog.html" class="hover:text-[#1AACF0]">Guide SEO &amp; Blog</a></li>
+                    <li><a href="https://proboostagency.com/web-design-marrakech.html" class="hover:text-[#1AACF0]">Création Site Web</a></li>
                 </ul>
             </div>
             <div>
-                <h4 class="font-bold text-white mb-3">Contact Marrakech</h4>
+                <h4 class="font-bold text-white mb-3 text-xs uppercase tracking-wider">Contact Marrakech</h4>
                 <p class="text-xs space-y-1">
                     <span>Boulevard Mohammed V, Guéliz</span><br>
                     <span>Marrakech, Maroc</span><br>
-                    <a href="mailto:hello@proboostagency.com" class="text-amber-400 hover:underline">hello@proboostagency.com</a><br>
-                    <a href="https://wa.me/212655956626" class="text-amber-400 hover:underline">+212 6 55 95 66 26</a>
+                    <a href="mailto:hello@proboostagency.com" class="text-[#1AACF0] hover:underline">hello@proboostagency.com</a><br>
+                    <a href="https://wa.me/212655956626" class="text-[#1AACF0] hover:underline">+212 6 55 95 66 26</a>
                 </p>
             </div>
             <div>
-                <h4 class="font-bold text-white mb-3">Expertise Tourisme</h4>
+                <h4 class="font-bold text-white mb-3 text-xs uppercase tracking-wider">Expertise Tourisme</h4>
                 <p class="text-xs text-slate-400">
                     Réservation directe sans commission · SEO Local Marrakech · Vitesse &amp; Conversion mobile.
                 </p>
             </div>
         </div>
-        <div class="max-w-7xl mx-auto pt-8 border-t border-slate-900 text-center text-xs text-slate-600">
+        <div class="max-w-7xl mx-auto pt-8 border-t border-[rgba(255,255,255,0.08)] text-center text-xs text-slate-600">
             &copy; 2026 ProBoost Agency. Tous droits réservés.
         </div>
     </footer>
 
     <!-- PDF Lead Modal -->
     <div id="pdf-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-8 shadow-2xl relative">
+        <div class="bg-[#111111] border border-[rgba(255,255,255,0.08)] rounded-3xl max-w-md w-full p-8 shadow-2xl relative">
             <button onclick="closePdfModal()" class="absolute top-6 right-6 text-slate-400 hover:text-white">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
             <div class="text-center mb-6">
-                <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center mx-auto mb-3 text-xl">
+                <div class="w-12 h-12 rounded-2xl bg-[#1AACF0]/10 text-[#1AACF0] flex items-center justify-center mx-auto mb-3 text-xl">
                     <i class="fa-solid fa-file-pdf"></i>
                 </div>
                 <h3 class="text-xl font-bold text-white">Recevez votre Rapport PDF Complet</h3>
                 <p class="text-xs text-slate-400 mt-1">Entrez vos coordonnées pour télécharger le rapport détaillé ProBoost de votre site.</p>
             </div>
             <form id="pdf-form" onsubmit="submitLead(event)" class="space-y-4">
-                <input type="text" id="lead-name" required placeholder="Votre Nom / Établissement" class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white text-sm focus:outline-none focus:border-amber-500">
-                <input type="text" id="lead-contact" required placeholder="Email ou Numéro WhatsApp" class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white text-sm focus:outline-none focus:border-amber-500">
+                <input type="text" id="lead-name" required placeholder="Votre Nom / Établissement" class="w-full px-4 py-3 bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-xl text-white text-sm focus:outline-none focus:border-[#1AACF0]">
+                <input type="text" id="lead-contact" required placeholder="Email ou Numéro WhatsApp" class="w-full px-4 py-3 bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-xl text-white text-sm focus:outline-none focus:border-[#1AACF0]">
                 <input type="hidden" id="lead-hp" value=""> <!-- Honeypot -->
                 <div class="flex items-start gap-2 text-xs text-slate-400 pt-1">
-                    <input type="checkbox" id="lead-consent" required class="mt-0.5 rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-amber-500">
+                    <input type="checkbox" id="lead-consent" required class="mt-0.5 rounded border-slate-700 bg-[#080808] text-[#1AACF0] focus:ring-[#1AACF0]">
                     <label for="lead-consent">J'accepte de recevoir mon rapport d'audit et les conseils de ProBoost Agency (zéro spam).</label>
                 </div>
-                <button type="submit" class="w-full py-3.5 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded-xl transition-all text-sm shadow-lg shadow-amber-500/20">
+                <button type="submit" class="w-full py-3.5 bg-[#1AACF0] hover:bg-[#F03C2E] text-white font-bold uppercase tracking-wider rounded-xl transition-all text-xs shadow-lg shadow-[#1AACF0]/20">
                     Télécharger le PDF Gratuit
                 </button>
             </form>
@@ -543,7 +555,7 @@
                 scoreLabel.className = "mt-4 text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400";
             } else if (globalScore >= 50) {
                 scoreLabel.textContent = "Performance Moyenne";
-                scoreLabel.className = "mt-4 text-xs font-bold px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400";
+                scoreLabel.className = "mt-4 text-xs font-bold px-3 py-1 rounded-full bg-[#1AACF0]/10 border border-[#1AACF0]/30 text-[#1AACF0]";
             } else {
                 scoreLabel.textContent = "Optimisation Critique";
                 scoreLabel.className = "mt-4 text-xs font-bold px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-400";
@@ -565,7 +577,7 @@
 
             catConfig.forEach(c => {
                 const score = cats[c.key] !== undefined && cats[c.key] !== null ? cats[c.key] : 'N/A';
-                let badgeColor = 'text-amber-400 bg-amber-500/10 border-amber-500/20';
+                let badgeColor = 'text-[#1AACF0] bg-[#1AACF0]/10 border-[#1AACF0]/30';
                 let labelText = 'Moyen';
                 if (score !== 'N/A') {
                     if (score >= 80) { badgeColor = 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'; labelText = 'Bon'; }
@@ -573,10 +585,10 @@
                 }
 
                 categoriesGrid.innerHTML += `
-                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                    <div class="bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-2xl p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
-                                <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-amber-400">
+                                <div class="w-10 h-10 rounded-xl bg-[#111111] border border-[rgba(255,255,255,0.08)] flex items-center justify-center text-[#1AACF0]">
                                     <i class="fa-solid ${c.icon}"></i>
                                 </div>
                                 <span class="px-3 py-1 rounded-full text-xs font-bold border ${badgeColor}">${labelText} (${score}/100)</span>
@@ -584,8 +596,8 @@
                             <h4 class="font-bold text-white text-base mb-1">${c.name}</h4>
                             <p class="text-xs text-slate-400 mb-4">${c.desc}</p>
                         </div>
-                        <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
-                            <div class="bg-amber-400 h-2 rounded-full" style="width: ${score !== 'N/A' ? score : 0}%"></div>
+                        <div class="w-full bg-[#111111] rounded-full h-2 overflow-hidden border border-[rgba(255,255,255,0.05)]">
+                            <div class="bg-[#1AACF0] h-2 rounded-full" style="width: ${score !== 'N/A' ? score : 0}%"></div>
                         </div>
                     </div>
                 `;
@@ -595,27 +607,27 @@
             const checks = data.checks || {};
             const tourismChecklist = document.getElementById('tourism-checklist');
             tourismChecklist.innerHTML = `
-                <div class="flex items-center justify-between p-4 bg-slate-950 border border-slate-800 rounded-xl">
+                <div class="flex items-center justify-between p-4 bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-xl">
                     <span class="text-sm font-medium text-white">Réservation Directe / Booking</span>
                     <i class="fa-solid ${checks.hasBooking ? 'fa-circle-check text-emerald-400 text-lg' : 'fa-circle-xmark text-red-400 text-lg'}"></i>
                 </div>
-                <div class="flex items-center justify-between p-4 bg-slate-950 border border-slate-800 rounded-xl">
+                <div class="flex items-center justify-between p-4 bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-xl">
                     <span class="text-sm font-medium text-white">Bouton WhatsApp / Contact Instantané</span>
                     <i class="fa-solid ${checks.hasWhatsapp || checks.hasPhone ? 'fa-circle-check text-emerald-400 text-lg' : 'fa-circle-xmark text-red-400 text-lg'}"></i>
                 </div>
-                <div class="flex items-center justify-between p-4 bg-slate-950 border border-slate-800 rounded-xl">
+                <div class="flex items-center justify-between p-4 bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-xl">
                     <span class="text-sm font-medium text-white">HTTPS Sécurisé (SSL)</span>
                     <i class="fa-solid ${checks.https ? 'fa-circle-check text-emerald-400 text-lg' : 'fa-circle-xmark text-red-400 text-lg'}"></i>
                 </div>
-                <div class="flex items-center justify-between p-4 bg-slate-950 border border-slate-800 rounded-xl">
+                <div class="flex items-center justify-between p-4 bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-xl">
                     <span class="text-sm font-medium text-white">Données Structurées JSON-LD</span>
                     <i class="fa-solid ${checks.jsonLd ? 'fa-circle-check text-emerald-400 text-lg' : 'fa-circle-xmark text-red-400 text-lg'}"></i>
                 </div>
-                <div class="flex items-center justify-between p-4 bg-slate-950 border border-slate-800 rounded-xl">
+                <div class="flex items-center justify-between p-4 bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-xl">
                     <span class="text-sm font-medium text-white">Balises Open Graph (Partage Réseaux)</span>
                     <i class="fa-solid ${checks.openGraph ? 'fa-circle-check text-emerald-400 text-lg' : 'fa-circle-xmark text-red-400 text-lg'}"></i>
                 </div>
-                <div class="flex items-center justify-between p-4 bg-slate-950 border border-slate-800 rounded-xl">
+                <div class="flex items-center justify-between p-4 bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-xl">
                     <span class="text-sm font-medium text-white">Sitemap XML &amp; Robots.txt</span>
                     <i class="fa-solid ${checks.sitemap && checks.robotsTxt ? 'fa-circle-check text-emerald-400 text-lg' : 'fa-circle-xmark text-red-400 text-lg'}"></i>
                 </div>
@@ -624,41 +636,41 @@
             // Top 5 Priorities
             const prioritiesList = document.getElementById('priorities-list');
             prioritiesList.innerHTML = `
-                <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="p-4 bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Priorité 01 · Vitesse Mobile</span>
+                        <span class="text-xs font-bold text-[#1AACF0] uppercase tracking-wider">Priorité 01 · Vitesse Mobile</span>
                         <h5 class="font-bold text-white text-base mt-1">Optimisation des images et temps de chargement</h5>
                         <p class="text-xs text-slate-400 mt-1">Un chargement trop lent fait fuir les touristes avant même qu'ils ne découvrent votre établissement.</p>
                     </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 whitespace-nowrap">Difficulté : Moyenne</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#1AACF0]/10 text-[#1AACF0] border border-[#1AACF0]/30 whitespace-nowrap">Difficulté : Moyenne</span>
                 </div>
-                <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="p-4 bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Priorité 02 · Conversion WhatsApp</span>
+                        <span class="text-xs font-bold text-[#1AACF0] uppercase tracking-wider">Priorité 02 · Conversion WhatsApp</span>
                         <h5 class="font-bold text-white text-base mt-1">Ajout d'un widget de réservation instantanée</h5>
                         <p class="text-xs text-slate-400 mt-1">Les voyageurs internationaux privilégient le chat direct pour négocier ou réserver leur séjour ou table.</p>
                     </div>
                     <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 whitespace-nowrap">Difficulté : Facile</span>
                 </div>
-                <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="p-4 bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Priorité 03 · Référencement Local SEO</span>
+                        <span class="text-xs font-bold text-[#1AACF0] uppercase tracking-wider">Priorité 03 · Référencement Local SEO</span>
                         <h5 class="font-bold text-white text-base mt-1">Structuration des balises Title &amp; Meta Description</h5>
                         <p class="text-xs text-slate-400 mt-1">Pour apparaître en tête sur "Riad de luxe Marrakech" ou "Restaurant romantique Marrakech".</p>
                     </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 whitespace-nowrap">Difficulté : Facile</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#1AACF0]/10 text-[#1AACF0] border border-[#1AACF0]/30 whitespace-nowrap">Difficulté : Facile</span>
                 </div>
-                <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="p-4 bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Priorité 04 · Données Structurées</span>
+                        <span class="text-xs font-bold text-[#1AACF0] uppercase tracking-wider">Priorité 04 · Données Structurées</span>
                         <h5 class="font-bold text-white text-base mt-1">Intégration du schéma JSON-LD (Hôtel / Restaurant)</h5>
                         <p class="text-xs text-slate-400 mt-1">Permet à Google d'afficher vos avis, prix et horaires directement dans les résultats de recherche.</p>
                     </div>
                     <span class="px-3 py-1 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20 whitespace-nowrap">Difficulté : Technique</span>
                 </div>
-                <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="p-4 bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Priorité 05 · Partage Social</span>
+                        <span class="text-xs font-bold text-[#1AACF0] uppercase tracking-wider">Priorité 05 · Partage Social</span>
                         <h5 class="font-bold text-white text-base mt-1">Configuration des balises Open Graph (OG)</h5>
                         <p class="text-xs text-slate-400 mt-1">Garantit un affichage professionnel lorsque votre site est partagé sur les réseaux ou messageries.</p>
                     </div>
@@ -784,7 +796,7 @@
             ['fr', 'en', 'ar'].forEach(l => {
                 const btn = document.getElementById(`btn-${l}`);
                 if (l === lang) {
-                    btn.className = "px-2.5 py-1 rounded bg-amber-500 text-black transition-all font-bold";
+                    btn.className = "px-2.5 py-1 rounded bg-[#1AACF0] text-white transition-all font-bold";
                 } else {
                     btn.className = "px-2.5 py-1 rounded text-slate-400 hover:text-white transition-all";
                 }
