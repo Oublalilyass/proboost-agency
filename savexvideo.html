@@ -203,7 +203,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    Leave empty to use the built-in mode: the page itself reads the post through the public
    FxTwitter API (api.fxtwitter.com), so no server is needed. If you set your own backend
    (xdl-backend), it is tried first and FxTwitter is the automatic fallback. */
-const API_ENDPOINT = "";
+const API_ENDPOINT = "/api/extract";
 const FX_API = "https://api.fxtwitter.com";
 
 async function fromFx(raw){

@@ -147,7 +147,7 @@
     <header class="sticky top-0 z-50 bg-[#080808]/95 backdrop-blur-md border-b border-[rgba(255,255,255,0.08)]">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
             <a href="https://proboostagency.com" class="flex items-center gap-3 text-xl font-extrabold tracking-tight text-white shrink-0">
-                <img src="img/logo-proboost-agency.png" alt="ProBoost Agency Marrakech Logo" class="h-9 w-auto" width="110" height="40" onerror="this.onerror=null;this.src='img/logo.png'">
+                <img src="img/logo-proboost-agency.png" alt="ProBoost Agency Marrakech Logo" class="h-9 w-auto" width="110" height="40" onerror="this.onerror=null;this.src='img/proboost-agency-logo.png'">
             </a>
             
             <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-widest text-slate-300">
@@ -261,9 +261,9 @@
                             <button onclick="openPdfModal()" class="px-5 py-3 bg-[#1AACF0] hover:bg-[#F03C2E] text-white font-bold uppercase tracking-wider rounded-xl transition-all text-xs flex items-center gap-2 shadow-lg shadow-[#1AACF0]/20">
                                 <i class="fa-solid fa-file-pdf"></i> <span data-i18n="btn_pdf">Télécharger le Rapport PDF Pro</span>
                             </button>
-                            <button onclick="shareWhatsApp()" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold uppercase tracking-wider rounded-xl transition-all text-xs flex items-center gap-2 shadow-lg shadow-emerald-600/20">
+                            <a id="wa-share-link" href="https://wa.me/212655956626" target="_blank" rel="noopener" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold uppercase tracking-wider rounded-xl transition-all text-xs flex items-center gap-2 shadow-lg shadow-emerald-600/20">
                                 <i class="fab fa-whatsapp"></i> <span data-i18n="btn_wa">Envoyer sur WhatsApp</span>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
@@ -420,7 +420,7 @@
     <footer class="bg-[#040404] border-t border-[rgba(255,255,255,0.08)] py-12 px-6 text-sm text-slate-400">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
             <div class="space-y-4">
-                <img src="img/logo-proboost-agency.png" alt="ProBoost Agency Marrakech Logo" class="h-8 w-auto" width="100" height="36" onerror="this.onerror=null;this.src='img/logo.png'">
+                <img src="img/logo-proboost-agency.png" alt="ProBoost Agency Marrakech Logo" class="h-8 w-auto" width="100" height="36" onerror="this.onerror=null;this.src='img/proboost-agency-logo.png'">
                 <p class="text-xs text-slate-400">
                     L'agence web et SEO de référence à Marrakech (Guéliz) pour les riads, hôtels, restaurants et entreprises ambitieuses.
                 </p>
@@ -476,9 +476,10 @@
                     <input type="checkbox" id="lead-consent" required class="mt-0.5 rounded border-slate-700 bg-[#080808] text-[#1AACF0] focus:ring-[#1AACF0]">
                     <label for="lead-consent">J'accepte de recevoir mon rapport d'audit et les conseils de ProBoost Agency (zéro spam).</label>
                 </div>
-                <button type="submit" class="w-full py-3.5 bg-[#1AACF0] hover:bg-[#F03C2E] text-white font-bold uppercase tracking-wider rounded-xl transition-all text-xs shadow-lg shadow-[#1AACF0]/20">
+                <button type="submit" id="lead-submit-btn" class="w-full py-3.5 bg-[#1AACF0] hover:bg-[#F03C2E] text-white font-bold uppercase tracking-wider rounded-xl transition-all text-xs shadow-lg shadow-[#1AACF0]/20">
                     Télécharger le PDF Gratuit
                 </button>
+                <div id="lead-feedback" class="hidden text-xs rounded-xl p-3 text-center"></div>
             </form>
         </div>
     </div>
@@ -529,11 +530,16 @@
             }, 300);
 
             try {
-                const response = await fetch('/audit.php', {
+                const response = await fetch('/api/audit', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ url: urlInput, competitor: competitorInput })
                 });
+
+                const data = await response.json();
+                if (!response.ok || data.error) {
+                    throw new Error(data.error || "Erreur lors de l'analyse.");
+                }
 
                 clearInterval(interval);
                 progressBar.style.width = '100%';
@@ -541,17 +547,18 @@
                 document.getElementById('step-4').querySelector('i').className = "fa-solid fa-circle-check text-emerald-400";
                 statusText.textContent = "Audit terminé avec succès !";
 
-                const data = await response.json();
                 currentAuditData = data;
 
                 setTimeout(() => {
                     progressBox.classList.add('hidden');
                     renderResults(data);
-                }, 600);
+                }, 400);
 
             } catch (err) {
                 clearInterval(interval);
-                statusText.textContent = "Erreur lors de l'analyse. Veuillez réessayer.";
+                progressBar.style.width = '0%';
+                progressPercent.textContent = '0%';
+                statusText.textContent = err.message || "Erreur lors de l'analyse. Vérifiez l'URL et réessayez.";
                 console.error(err);
             }
         }
@@ -563,6 +570,9 @@
 
             // Domain title
             document.getElementById('result-domain-title').querySelector('span').textContent = data.url;
+            const waText = encodeURIComponent(`Bonjour ProBoost Agency, j'ai analysé mon site ${data.url} et j'ai obtenu un score global de ${data.globalScore || 0}/100. Je souhaite optimiser mon site.`);
+            const waLink = document.getElementById('wa-share-link');
+            if (waLink) waLink.href = `https://wa.me/212655956626?text=${waText}`;
 
             // Global score & circle
             const globalScore = data.globalScore || 0;
@@ -627,6 +637,30 @@
                     </div>
                 `;
             });
+
+            // Competitor comparison
+            const compSection = document.getElementById('competitor-section');
+            const compGrid = document.getElementById('competitor-results-grid');
+            if (compSection && compGrid) {
+                if (data.competitor && data.competitor.url) {
+                    compSection.classList.remove('hidden');
+                    const diff = (data.globalScore || 0) - (data.competitor.globalScore || 0);
+                    compGrid.innerHTML = `
+                        <div class="bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-2xl p-6">
+                            <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Votre site</div>
+                            <div class="font-bold text-white text-sm truncate mb-3">${data.url}</div>
+                            <div class="text-3xl font-black text-[#1AACF0]">${data.globalScore || 0}<span class="text-sm text-slate-400 font-normal"> / 100</span></div>
+                        </div>
+                        <div class="bg-[#080808] border border-[rgba(255,255,255,0.08)] rounded-2xl p-6">
+                            <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Concurrent (${diff >= 0 ? '+' + diff : diff} pts)</div>
+                            <div class="font-bold text-white text-sm truncate mb-3">${data.competitor.url}</div>
+                            <div class="text-3xl font-black ${diff >= 0 ? 'text-slate-300' : 'text-[#F03C2E]'}">${data.competitor.globalScore || 0}<span class="text-sm text-slate-400 font-normal"> / 100</span></div>
+                        </div>
+                    `;
+                } else {
+                    compSection.classList.add('hidden');
+                }
+            }
 
             // Tourism Checklist
             const checks = data.checks || {};
@@ -705,6 +739,8 @@
         }
 
         function openPdfModal() {
+            const fb = document.getElementById('lead-feedback');
+            if (fb) fb.classList.add('hidden');
             document.getElementById('pdf-modal').classList.remove('hidden');
         }
 
@@ -720,31 +756,44 @@
             const score = currentAuditData ? currentAuditData.globalScore : 'N/A';
             const consent = document.getElementById('lead-consent').checked;
             const hp = document.getElementById('lead-hp').value;
+            const fb = document.getElementById('lead-feedback');
+            const submitBtn = document.getElementById('lead-submit-btn');
 
+            const showFb = (msg, ok) => {
+                if (!fb) return;
+                fb.textContent = msg;
+                fb.className = ok
+                    ? 'text-xs rounded-xl p-3 text-center bg-emerald-500/15 border border-emerald-500/30 text-emerald-300'
+                    : 'text-xs rounded-xl p-3 text-center bg-red-500/15 border border-red-500/30 text-red-300';
+            };
+
+            if (!name || !contact || !consent) {
+                showFb('Veuillez renseigner votre nom, contact et accepter les conditions.', false);
+                return;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
             try {
-                const res = await fetch('/lead.php', {
+                const res = await fetch('/api/lead', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ name, contact, website, score, consent, hp })
                 });
                 const data = await res.json();
-                if (data.success) {
-                    alert("Merci ! Votre demande a bien été envoyée à ProBoost Agency. Le téléchargement de votre rapport va démarrer.");
-                    closePdfModal();
-                    window.print();
+                if (res.ok && data.success) {
+                    showFb('Merci ! Votre rapport va s\'ouvrir pour impression / sauvegarde PDF.', true);
+                    setTimeout(() => {
+                        closePdfModal();
+                        window.print();
+                    }, 700);
                 } else {
-                    alert("Erreur : " + (data.error || 'Veuillez réessayer.'));
+                    showFb(data.error || 'Veuillez vérifier les champs saisis.', false);
                 }
             } catch (err) {
-                alert("Erreur de connexion. Veuillez réessayer.");
+                showFb('Erreur de connexion. Veuillez réessayer ou nous contacter sur WhatsApp.', false);
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
             }
-        }
-
-        function shareWhatsApp() {
-            const url = currentAuditData ? currentAuditData.url : window.location.href;
-            const score = currentAuditData ? currentAuditData.globalScore : 'N/A';
-            const text = encodeURIComponent(`Bonjour ProBoost Agency, j'ai analysé mon site ${url} et j'ai obtenu un score global de ${score}/100. Je souhaite optimiser mon site.`);
-            window.open(`https://wa.me/212655956626?text=${text}`, '_blank');
         }
 
         // Language Switcher dictionary

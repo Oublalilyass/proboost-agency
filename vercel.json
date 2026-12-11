@@ -6,11 +6,18 @@
     { "src": "img/**", "use": "@vercel/static" },
     { "src": "en/**", "use": "@vercel/static" },
     { "src": "*.html", "use": "@vercel/static" },
-    { "src": "*.php", "use": "@vercel/static" },
     { "src": "*.xml", "use": "@vercel/static" },
     { "src": "*.txt", "use": "@vercel/static" }
   ],
   "routes": [
+    {
+      "src": "^/audit\\.php$",
+      "dest": "/api/audit.js"
+    },
+    {
+      "src": "^/lead\\.php$",
+      "dest": "/api/lead.js"
+    },
     {
       "src": "^/api/(.*)$",
       "dest": "/api/$1.js"

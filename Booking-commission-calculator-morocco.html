@@ -1839,8 +1839,9 @@ function closeMob(){
 /* ─── SCROLL REVEAL ─── */
 const obs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});
-},{threshold:.07,rootMargin:'0px 0px -20px 0px'});
+},{threshold:.05,rootMargin:'0px 0px -20px 0px'});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+setTimeout(()=>{document.querySelectorAll('.reveal:not(.vis)').forEach(el=>el.classList.add('vis'));},900);
 
 /* ─── RANGE SLIDER INIT ─── */
 function syncR(id,dispId,prefix){
@@ -1935,14 +1936,31 @@ function toggleFaq(btn){
 }
 
 /* ─── FORM ─── */
-function submitLead(e){
+async function submitLead(e){
   e.preventDefault();
-  document.getElementById('leadForm').style.display='none';
+  const form=document.getElementById('leadForm');
+  const inputs=form.querySelectorAll('input');
+  const name=(inputs[0]?.value||'').trim();
+  const email=(inputs[1]?.value||'').trim();
+  const phone=(inputs[2]?.value||'').trim();
+  if(!name||(!email&&!phone)){
+    if(inputs[0]&&!name) inputs[0].focus();
+    else if(inputs[1]) inputs[1].focus();
+    return;
+  }
+  try{
+    await fetch('/api/lead',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,contact:`${email}${phone?' / '+phone:''}`,website:'Booking.com Calculator',score:document.getElementById('rBigNum')?.textContent||'',consent:true})
+    });
+  }catch(_){}
+  form.style.display='none';
   document.getElementById('formOk').style.display='block';
 }
 
 /* ─── INIT ─── */
-window.addEventListener('load',()=>{setTimeout(calc,200)});
+calc();
 </script>
 </body>
 </html>

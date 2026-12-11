@@ -295,32 +295,37 @@ id="reelUrl"
 placeholder="Paste Instagram Reel URL here..."
 >
 
-<button class="btn btn-primary" onclick="extractReel()">
+<button class="btn btn-primary" id="dlBtn" onclick="extractReel()">
 Download Reel
 </button>
 </div>
+<p id="reelStatus" style="margin-top:14px;font-size:14px;color:#b8c7e0;min-height:20px;"></p>
 
 <div class="result" id="result">
 
-<h3 style="margin:20px 0;">Reel Information</h3>
+<h3 style="margin:20px 0;" id="reelTitle">Reel Information</h3>
 
 <img
-src="https://via.placeholder.com/400x700"
+src="./img/og-cover.jpg"
 class="thumbnail"
 id="thumbnail"
 alt="Instagram Reel Thumbnail"
+style="display:none;"
 >
 
 <div class="action-buttons">
 
-<button class="btn btn-primary" onclick="copyLink()">
+<button class="btn btn-primary" id="copyBtn" onclick="copyLink()">
 Copy Link
 </button>
 
 <a
-href="#"
+href="#result"
 id="downloadBtn"
 class="btn btn-red"
+target="_blank"
+rel="noopener"
+download
 >
 Download HD
 </a>
@@ -429,24 +434,21 @@ Instagram Marketing Blog
 <div class="grid">
 
 <div class="card blog-card">
-<img src="https://via.placeholder.com/600x350" alt="">
-<h3>How To Go Viral On Instagram Reels</h3>
-<p>Learn proven Instagram growth strategies.</p>
-<a href="#">Read More →</a>
+<h3>Social Media Management Marrakech</h3>
+<p>Learn proven Instagram growth and Reels content strategies for Moroccan brands.</p>
+<a href="https://proboostagency.com/Social-media-management-marrakech.html">Read More →</a>
 </div>
 
 <div class="card blog-card">
-<img src="https://via.placeholder.com/600x350" alt="">
-<h3>Instagram SEO Guide 2026</h3>
-<p>Rank your content and attract more followers.</p>
-<a href="#">Read More →</a>
+<h3>SEO &amp; Visibility Guide 2026</h3>
+<p>Rank your content and attract more organic followers and direct traffic.</p>
+<a href="https://proboostagency.com/seo-naturel.html">Read More →</a>
 </div>
 
 <div class="card blog-card">
-<img src="https://via.placeholder.com/600x350" alt="">
-<h3>Best Times To Post Reels</h3>
-<p>Maximize reach and engagement.</p>
-<a href="#">Read More →</a>
+<h3>ProBoost Tools &amp; Blog</h3>
+<p>Explore all our free tools, guides and growth strategies.</p>
+<a href="https://proboostagency.com/blog.html">Explore Blog →</a>
 </div>
 
 </div>
@@ -486,110 +488,97 @@ Visit ProBoost Agency
 
 <script>
 
-function extractReel(){
+async function extractReel(){
+const inputEl = document.getElementById('reelUrl');
+const statusEl = document.getElementById('reelStatus');
+const btn = document.getElementById('dlBtn');
+const resultEl = document.getElementById('result');
+const thumbEl = document.getElementById('thumbnail');
+const titleEl = document.getElementById('reelTitle');
+const dlEl = document.getElementById('downloadBtn');
+const url = (inputEl.value || '').trim();
 
-const url = document.getElementById('reelUrl').value;
-
-if(!url){
-alert('Please enter a Reel URL');
-return;
+if(!url || !/instagram\.com\/(p|reel|reels|tv)\//i.test(url)){
+  statusEl.style.color = '#FF8A80';
+  statusEl.textContent = 'Please paste a valid public Instagram Reel or Post URL (instagram.com/reel/...).';
+  resultEl.style.display = 'none';
+  return;
 }
 
-/*
-Replace with backend API call:
+btn.disabled = true;
+btn.textContent = 'Fetching…';
+statusEl.style.color = '#b8c7e0';
+statusEl.textContent = 'Extracting video information…';
+resultEl.style.display = 'none';
 
-POST /api/reel
-
-{
-  url:url
+try{
+  const res = await fetch('/api/extract', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url })
+  });
+  const data = await res.json();
+  if(!res.ok || !data.variants || !data.variants.length){
+    statusEl.style.color = '#FF8A80';
+    statusEl.textContent = (data && data.error) ? data.error : 'Could not extract a direct video stream from this Instagram link (Instagram may require public reel metadata or login).';
+    return;
+  }
+  statusEl.textContent = '';
+  titleEl.textContent = data.title || 'Reel Ready to Download';
+  if(data.thumbnail){
+    thumbEl.src = data.thumbnail;
+    thumbEl.style.display = 'block';
+  }else{
+    thumbEl.style.display = 'none';
+  }
+  dlEl.href = data.variants[0].url;
+  resultEl.style.display = 'block';
+  saveRecent(url);
+}catch(err){
+  statusEl.style.color = '#FF8A80';
+  statusEl.textContent = 'Connection error while fetching the Reel. Please try again.';
+}finally{
+  btn.disabled = false;
+  btn.textContent = 'Download Reel';
 }
-
-Response:
-{
- title:"",
- thumbnail:"",
- downloadUrl:"",
- duration:"",
- username:""
-}
-*/
-
-document.getElementById('result').style.display='block';
-
-document.getElementById('downloadBtn').href=url;
-
-saveRecent(url);
-
 }
 
 function copyLink(){
-
-const url=document.getElementById('reelUrl').value;
-
-navigator.clipboard.writeText(url);
-
-alert('Link copied');
-
+const url = (document.getElementById('reelUrl').value || '').trim();
+const copyBtn = document.getElementById('copyBtn');
+if(!url || !navigator.clipboard) return;
+navigator.clipboard.writeText(url).then(()=>{
+  const prev = copyBtn.textContent;
+  copyBtn.textContent = 'Copied ✓';
+  setTimeout(()=>{ copyBtn.textContent = prev; }, 1800);
+}).catch(()=>{});
 }
 
 function saveRecent(url){
-
-let downloads =
-JSON.parse(localStorage.getItem('recentDownloads') || '[]');
-
+let downloads = [];
+try{ downloads = JSON.parse(localStorage.getItem('recentDownloads') || '[]'); }catch(_){}
 downloads.unshift(url);
-
-downloads=downloads.slice(0,10);
-
-localStorage.setItem(
-'recentDownloads',
-JSON.stringify(downloads)
-);
-
+downloads = [...new Set(downloads)].slice(0,10);
+try{ localStorage.setItem('recentDownloads', JSON.stringify(downloads)); }catch(_){}
 renderRecent();
-
 }
 
 function renderRecent(){
-
-let downloads =
-JSON.parse(localStorage.getItem('recentDownloads') || '[]');
-
-const container =
-document.getElementById('recentDownloads');
-
-container.innerHTML='';
-
+let downloads = [];
+try{ downloads = JSON.parse(localStorage.getItem('recentDownloads') || '[]'); }catch(_){}
+const container = document.getElementById('recentDownloads');
+if(!container || !downloads.length) return;
+container.textContent = '';
 downloads.forEach(item=>{
-
-container.innerHTML += `
-<div class="recent-item">
-${item}
-</div>
-`;
-
+  const div = document.createElement('div');
+  div.className = 'recent-item';
+  div.textContent = item;
+  container.appendChild(div);
 });
-
 }
 
 renderRecent();
 
 </script>
-
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-
-<script>
-window.dataLayer = window.dataLayer || [];
-
-function gtag(){
-dataLayer.push(arguments);
-}
-
-gtag('js', new Date());
-
-gtag('config', 'G-XXXXXXXXXX');
-</script>
-
 </body>
 </html>

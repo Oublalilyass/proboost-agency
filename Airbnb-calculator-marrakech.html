@@ -1732,7 +1732,7 @@
             <div class="calc-wrap" style="margin-top:56px;">
 
                 <!-- INPUTS -->
-                <div class="calc-panel reveal">
+                <div class="calc-panel">
                     <div class="calc-title">Your Property Details</div>
                     <div class="calc-sub">Adjust the sliders or enter values to match your listing</div>
 
@@ -1793,7 +1793,7 @@
                 </div>
 
                 <!-- RESULTS -->
-                <div class="results-panel reveal">
+                <div class="results-panel">
                     <div class="results-title">Revenue Estimate</div>
                     <div class="results-sub">Based on your inputs — updated live as you adjust</div>
 
@@ -2150,20 +2150,20 @@
                     <div class="lead-form-title">Get a Free Consultation</div>
                     <div class="lead-form-sub">Tell us about your property — we'll show you exactly how to grow your
                         revenue.</div>
-                    <form action="https://proboostagency.com/" method="get" novalidate>
+                    <form id="leadConsultForm" novalidate>
                         <div class="form-g">
-                            <input type="text" placeholder="Your Name" autocomplete="name" aria-label="Your name">
+                            <input type="text" id="acName" placeholder="Your Name" autocomplete="name" aria-label="Your name" required>
                         </div>
                         <div class="form-g">
-                            <input type="email" placeholder="Email Address" autocomplete="email"
-                                aria-label="Email address">
+                            <input type="email" id="acEmail" placeholder="Email Address" autocomplete="email"
+                                aria-label="Email address" required>
                         </div>
                         <div class="form-g">
-                            <input type="tel" placeholder="WhatsApp / Phone" autocomplete="tel"
+                            <input type="tel" id="acPhone" placeholder="WhatsApp / Phone" autocomplete="tel"
                                 aria-label="Phone number">
                         </div>
                         <div class="form-g">
-                            <select aria-label="Property type">
+                            <select id="acType" aria-label="Property type">
                                 <option value="" disabled selected>Property Type</option>
                                 <option>Riad · Medina</option>
                                 <option>Boutique Hotel</option>
@@ -2174,7 +2174,7 @@
                             </select>
                         </div>
                         <div class="form-g">
-                            <select aria-label="Monthly revenue goal">
+                            <select id="acGoal" aria-label="Monthly revenue goal">
                                 <option value="" disabled selected>Monthly Revenue Goal</option>
                                 <option>Under 30,000 MAD</option>
                                 <option>30,000 – 80,000 MAD</option>
@@ -2182,7 +2182,8 @@
                                 <option>200,000+ MAD</option>
                             </select>
                         </div>
-                        <button type="submit" class="form-submit">Get My Free Consultation →</button>
+                        <button type="submit" id="acSubmitBtn" class="form-submit">Get My Free Consultation →</button>
+                        <div id="acFeedback" style="display:none;margin-top:12px;padding:12px 14px;border-radius:4px;font-size:13px;line-height:1.5;"></div>
                     </form>
                 </div>
             </div>
@@ -2203,7 +2204,7 @@
                     <a href="tel:+212655956626" class="ft-phone">
                         📞 +212 655 956 626
                     </a>
-                    <a href="mailto:hello@proboostagency.com" class="ft-contact">
+                    <a href="mailto:contact@proboostagency.com" class="ft-contact">
                         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"
                             viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -2216,10 +2217,10 @@
                     <div class="ft-col-t">Tools</div>
                     <ul class="ft-links">
                         <li><a href="#calculator">Airbnb Revenue Calculator</a></li>
-                        <li><a href="https://proboostagency.com/" target="_blank" rel="noopener">AI SEO Audit</a></li>
-                        <li><a href="https://proboostagency.com/" target="_blank" rel="noopener">Google Maps Checker</a>
+                        <li><a href="https://proboostagency.com/seo-audit-tool.html">AI SEO Audit</a></li>
+                        <li><a href="https://proboostagency.com/google-maps-ranking-checker-marrakech.html">Google Maps Checker</a>
                         </li>
-                        <li><a href="https://proboostagency.com/" target="_blank" rel="noopener">Website Speed
+                        <li><a href="https://proboostagency.com/audit-site-web-gratuit.html">Website Speed
                                 Analyzer</a></li>
                     </ul>
                 </div>
@@ -2264,8 +2265,9 @@
         /* ── REVEAL ── */
         const ro = new IntersectionObserver((entries) => {
             entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); ro.unobserve(e.target); } });
-        }, { threshold: 0.09, rootMargin: '0px 0px -36px 0px' });
+        }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
         document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+        setTimeout(() => { document.querySelectorAll('.reveal:not(.vis)').forEach(el => el.classList.add('vis')); }, 900);
 
         /* ── COUNTERS ── */
         function animateCounter(el) {
@@ -2310,14 +2312,22 @@
             bookingsPerMonth: { el: document.getElementById('bookingsPerMonth'), disp: document.getElementById('bookingsDisplay'), fmt: v => v }
         };
 
-        Object.values(ranges).forEach(r => {
-            r.el.addEventListener('input', () => { r.disp.textContent = r.fmt(r.el.value); calculate(); });
+        Object.entries(ranges).forEach(([key, r]) => {
+            r.el.addEventListener('input', () => {
+                if (key === 'nightlyRate') manualRate.value = '';
+                r.disp.textContent = r.fmt(r.el.value);
+                calculate();
+            });
         });
 
         const manualRate = document.getElementById('manualRate');
         manualRate.addEventListener('input', () => {
-            const v = parseInt(manualRate.value);
-            if (v > 0) { ranges.nightlyRate.el.value = Math.min(v, 4000); ranges.nightlyRate.disp.textContent = v + ' MAD'; calculate(); }
+            const v = parseFloat(manualRate.value);
+            if (v > 0) {
+                ranges.nightlyRate.el.value = Math.min(4000, Math.max(200, v));
+                ranges.nightlyRate.disp.textContent = v.toLocaleString('fr-MA') + ' MAD';
+                calculate();
+            }
         });
 
         function fmt(n) { return Math.round(n).toLocaleString('fr-MA') + ' MAD'; }
@@ -2326,7 +2336,8 @@
         let revenueChart = null;
 
         function calculate() {
-            const nightly = parseFloat(ranges.nightlyRate.el.value);
+            const manualV = parseFloat(manualRate.value);
+            const nightly = manualV > 0 ? manualV : parseFloat(ranges.nightlyRate.el.value);
             const occupancy = parseFloat(ranges.occupancyRate.el.value) / 100;
             const rooms = parseInt(ranges.numRooms.el.value);
             const cleaning = parseFloat(ranges.cleaningFee.el.value);
@@ -2359,9 +2370,10 @@
             const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
             const monthlyData = seasonMultipliers.map(m => Math.round(totalMonthly * m));
 
-            if (revenueChart) revenueChart.destroy();
-            const ctx = document.getElementById('revenueChart').getContext('2d');
-            revenueChart = new Chart(ctx, {
+            if (typeof Chart !== 'undefined') {
+                if (revenueChart) revenueChart.destroy();
+                const ctx = document.getElementById('revenueChart').getContext('2d');
+                revenueChart = new Chart(ctx, {
                 type: 'bar',
                 data: {
                     labels: months,
@@ -2387,7 +2399,8 @@
                         y: { ticks: { color: 'rgba(245,242,236,0.4)', font: { size: 10 }, callback: v => (v / 1000).toFixed(0) + 'k' }, grid: { color: 'rgba(255,255,255,0.05)' } }
                     }
                 }
-            });
+                });
+            }
         }
 
         const runningAnimations = {};
@@ -2409,8 +2422,53 @@
 
         document.getElementById('calcBtn').addEventListener('click', calculate);
 
-        /* run on page load after Chart.js is ready */
-        window.addEventListener('load', () => { setTimeout(calculate, 300); });
+        const leadConsultForm = document.getElementById('leadConsultForm');
+        if (leadConsultForm) {
+            leadConsultForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = (document.getElementById('acName').value || '').trim();
+                const email = (document.getElementById('acEmail').value || '').trim();
+                const phone = (document.getElementById('acPhone').value || '').trim();
+                const type = document.getElementById('acType').value || 'Marrakech Property';
+                const goal = document.getElementById('acGoal').value || 'Not specified';
+                const fb = document.getElementById('acFeedback');
+                const btn = document.getElementById('acSubmitBtn');
+                if (!name || (!email && !phone)) {
+                    fb.style.display = 'block';
+                    fb.style.background = 'rgba(240,60,46,.16)';
+                    fb.style.border = '1px solid rgba(240,60,46,.4)';
+                    fb.style.color = '#FF9B92';
+                    fb.textContent = 'Please enter your name and your email or WhatsApp number.';
+                    return;
+                }
+                btn.disabled = true;
+                btn.textContent = 'Sending...';
+                try {
+                    await fetch('/api/lead', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            name,
+                            contact: `${email}${phone ? ' / ' + phone : ''}`,
+                            website: `${type} (${goal})`,
+                            score: document.getElementById('totalMonthly').textContent,
+                            consent: true
+                        })
+                    });
+                } catch (_) {}
+                const waText = encodeURIComponent(`Hello ProBoost Agency, my name is ${name} (${type}). Goal: ${goal}. Est. monthly revenue: ${document.getElementById('totalMonthly').textContent}. Contact: ${email} ${phone}`);
+                fb.style.display = 'block';
+                fb.style.background = 'rgba(26,172,240,.14)';
+                fb.style.border = '1px solid rgba(26,172,240,.4)';
+                fb.style.color = '#fff';
+                fb.innerHTML = `Consultation request received! <a href="https://wa.me/212655956626?text=${waText}" target="_blank" rel="noopener" style="color:#1AACF0;font-weight:700;text-decoration:underline;">Chat directly on WhatsApp →</a>`;
+                btn.textContent = 'Sent ✓';
+                btn.disabled = false;
+            });
+        }
+
+        calculate();
+        window.addEventListener('load', () => { if (!revenueChart) calculate(); });
     </script>
 </body>
 

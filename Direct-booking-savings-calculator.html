@@ -3195,7 +3195,7 @@
         btn.disabled = true;
         btn.textContent = 'Sending...';
         try {
-          await fetch('/lead.php', {
+          await fetch('/api/lead', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

@@ -131,7 +131,7 @@
     <header class="sticky top-0 z-50 bg-[#080808]/95 backdrop-blur-md border-b border-[rgba(255,255,255,0.08)]">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
             <a href="https://proboostagency.com" class="flex items-center gap-3 text-xl font-extrabold tracking-tight text-white shrink-0">
-                <img src="img/logo-proboost-agency.png" alt="ProBoost Agency Logo" class="h-9 w-auto" width="110" height="40" onerror="this.onerror=null;this.src='img/logo.png'">
+                <img src="img/logo-proboost-agency.png" alt="ProBoost Agency Logo" class="h-9 w-auto" width="110" height="40" onerror="this.onerror=null;this.src='img/proboost-agency-logo.png'">
             </a>
             
             <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-widest text-slate-300">
@@ -354,7 +354,7 @@ Veuillez remplir le formulaire à gauche et cliquer sur "Général mes mentions 
     <footer class="bg-[#040404] border-t border-[rgba(255,255,255,0.08)] py-12 px-6 text-sm text-slate-400">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
             <div class="space-y-4">
-                <img src="img/logo-proboost-agency.png" alt="ProBoost Agency Logo" class="h-8 w-auto" width="100" height="36" onerror="this.onerror=null;this.src='img/logo.png'">
+                <img src="img/logo-proboost-agency.png" alt="ProBoost Agency Logo" class="h-8 w-auto" width="100" height="36" onerror="this.onerror=null;this.src='img/proboost-agency-logo.png'">
                 <p class="text-xs text-slate-400">
                     L'agence web de référence à Marrakech pour les riads, hôtels, restaurants et entreprises ambitieuses.
                 </p>
@@ -437,10 +437,13 @@ Veuillez remplir le formulaire à gauche et cliquer sur "Général mes mentions 
         }
 
         function copyLegalText() {
-            const text = document.getElementById('output-box').textContent;
+            const box = document.getElementById('output-box');
+            const text = box.textContent;
             navigator.clipboard.writeText(text).then(() => {
-                alert("Mentions légales copiées dans le presse-papier !");
-            });
+                const prev = box.style.borderColor;
+                box.style.borderColor = '#1AACF0';
+                setTimeout(() => { box.style.borderColor = prev; }, 1200);
+            }).catch(() => {});
         }
 
         function downloadLegalTxt() {

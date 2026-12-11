@@ -1092,15 +1092,15 @@ footer {
       <p class="cta-loc reveal">ProBoost Agency · Web &amp; SEO for Tourism in Morocco</p>
     </div>
     <div class="reveal">
-      <form action="https://proboostagency.com/" method="get" novalidate>
+      <form id="bpLeadForm" novalidate>
         <div class="form-g">
-          <input type="text" placeholder="Your Name" autocomplete="name" aria-label="Your name">
+          <input type="text" id="bpName" placeholder="Your Name" autocomplete="name" aria-label="Your name" required>
         </div>
         <div class="form-g">
-          <input type="email" placeholder="Email Address" autocomplete="email" aria-label="Email address">
+          <input type="email" id="bpEmail" placeholder="Email Address" autocomplete="email" aria-label="Email address" required>
         </div>
         <div class="form-g">
-          <select aria-label="I am looking for">
+          <select id="bpNeed" aria-label="I am looking for">
             <option value="" disabled selected>I am looking for…</option>
             <option>A travel website for my business</option>
             <option>SEO for my riad or hotel</option>
@@ -1110,9 +1110,10 @@ footer {
           </select>
         </div>
         <div class="form-g">
-          <textarea placeholder="Tell us about your project…" aria-label="Project details"></textarea>
+          <textarea id="bpMsg" placeholder="Tell us about your project…" aria-label="Project details"></textarea>
         </div>
-        <button type="submit" class="form-sub">Send Message — Get a Free Quote</button>
+        <button type="submit" id="bpSubmitBtn" class="form-sub">Send Message — Get a Free Quote</button>
+        <div id="bpFeedback" style="display:none;margin-top:12px;padding:12px 14px;border-radius:4px;font-size:13px;line-height:1.5;"></div>
       </form>
     </div>
   </div>
@@ -1192,6 +1193,45 @@ const revealObs = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
 document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+setTimeout(() => { document.querySelectorAll('.reveal:not(.vis)').forEach(el => el.classList.add('vis')); }, 900);
+
+const bpLeadForm = document.getElementById('bpLeadForm');
+if (bpLeadForm) {
+  bpLeadForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = (document.getElementById('bpName').value || '').trim();
+    const email = (document.getElementById('bpEmail').value || '').trim();
+    const need = document.getElementById('bpNeed').value || 'Tourism Inquiry';
+    const msg = (document.getElementById('bpMsg').value || '').trim();
+    const fb = document.getElementById('bpFeedback');
+    const btn = document.getElementById('bpSubmitBtn');
+    if (!name || !email) {
+      fb.style.display = 'block';
+      fb.style.background = 'rgba(240,60,46,.16)';
+      fb.style.border = '1px solid rgba(240,60,46,.4)';
+      fb.style.color = '#FF9B92';
+      fb.textContent = 'Please enter your name and email address.';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    try {
+      await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, contact: email, website: `${need}: ${msg}`, consent: true })
+      });
+    } catch (_) {}
+    const waText = encodeURIComponent(`Hello ProBoost Agency, my name is ${name}. Need: ${need}. ${msg} Email: ${email}`);
+    fb.style.display = 'block';
+    fb.style.background = 'rgba(26,172,240,.14)';
+    fb.style.border = '1px solid rgba(26,172,240,.4)';
+    fb.style.color = '#fff';
+    fb.innerHTML = `Message received! <a href="https://wa.me/212655956626?text=${waText}" target="_blank" rel="noopener" style="color:#1AACF0;font-weight:700;text-decoration:underline;">Reply faster on WhatsApp →</a>`;
+    btn.textContent = 'Sent ✓';
+    btn.disabled = false;
+  });
+}
 </script>
 
 </body>

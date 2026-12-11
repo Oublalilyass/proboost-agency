@@ -1839,8 +1839,9 @@ const ro = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('vis'); ro.unobserve(e.target); }
   });
-}, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+}, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
 document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+setTimeout(() => { document.querySelectorAll('.reveal:not(.vis)').forEach(el => el.classList.add('vis')); }, 900);
 
 /* ══════════════════════════════════════
    CALCULATOR ENGINE
@@ -1947,24 +1948,37 @@ function toggleFaq(btn) {
 /* ══════════════════════════════════════
    LEAD FORM
    ══════════════════════════════════════ */
-function submitLead(e) {
+async function submitLead(e) {
   e.preventDefault();
-  document.getElementById('leadForm').style.display = 'none';
+  const form = document.getElementById('leadForm');
+  const inputs = form.querySelectorAll('input');
+  const name = (inputs[0]?.value || '').trim();
+  const email = (inputs[1]?.value || '').trim();
+  const phone = (inputs[2]?.value || '').trim();
+  if (!name || (!email && !phone)) {
+    if (inputs[0] && !name) inputs[0].focus();
+    else if (inputs[1]) inputs[1].focus();
+    return;
+  }
+  try {
+    await fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, contact: `${email}${phone ? ' / ' + phone : ''}`, website: 'Direct-Booking-Morocco', score: document.getElementById('annualLossNum')?.textContent || '', consent: true })
+    });
+  } catch (_) {}
+  form.style.display = 'none';
   document.getElementById('formSuccess').style.display = 'block';
 }
 
 /* ══════════════════════════════════════
    INIT
    ══════════════════════════════════════ */
-// Init range styles
 ['bookingVal','bookingsPerMonth','commRate'].forEach(id => {
   updateRangeStyle(document.getElementById(id));
 });
 
-// Run calc on load with defaults
-window.addEventListener('load', () => {
-  setTimeout(runCalc, 300);
-});
+runCalc();
 </script>
 </body>
 </html>

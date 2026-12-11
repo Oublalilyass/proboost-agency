@@ -313,7 +313,7 @@
     <header class="sticky top-0 z-50 bg-[#080808]/95 backdrop-blur-md border-b border-[rgba(255,255,255,0.08)]">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
             <a href="https://proboostagency.com/" class="flex items-center gap-3 shrink-0" aria-label="ProBoost Agency — Accueil">
-                <img src="img/logo-proboost-agency.png" alt="ProBoost Agency Logo" class="h-9 w-auto" width="110" height="40" onerror="this.onerror=null;this.src='img/logo.png'">
+                <img src="img/logo-proboost-agency.png" alt="ProBoost Agency Logo" class="h-9 w-auto" width="110" height="40" onerror="this.onerror=null;this.src='img/proboost-agency-logo.png'">
             </a>
 
             <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-widest text-slate-300" aria-label="Navigation principale">
@@ -757,7 +757,7 @@
     <footer class="bg-[#040404] border-t border-[rgba(255,255,255,0.08)] py-12 px-6 text-sm text-slate-400">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
             <div class="space-y-4">
-                <img src="img/logo-proboost-agency.png" alt="ProBoost Agency Logo" class="h-8 w-auto" width="100" height="36" onerror="this.onerror=null;this.src='img/logo.png'">
+                <img src="img/logo-proboost-agency.png" alt="ProBoost Agency Logo" class="h-8 w-auto" width="100" height="36" onerror="this.onerror=null;this.src='img/proboost-agency-logo.png'">
                 <p class="text-xs text-slate-400 leading-relaxed">
                     Agence web, SEO et GEO basée à Marrakech. Création de sites web rapides, réservation directe et outils gratuits pour le Maroc et la France.
                 </p>
@@ -947,7 +947,13 @@
             const budget = document.getElementById('cdc-budget').value;
             const timeline = document.getElementById('cdc-timeline').value;
             const msg = `Bonjour ProBoost Agency, je viens de générer un cahier des charges pour "${name}" (${type}, marché : ${market}, budget indicatif : ${budget}, délai : ${timeline}). Je souhaite un devis.`;
-            window.open(`https://wa.me/212655956626?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+            const a = document.createElement('a');
+            a.href = `https://wa.me/212655956626?text=${encodeURIComponent(msg)}`;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
         }
     </script>
 </body>

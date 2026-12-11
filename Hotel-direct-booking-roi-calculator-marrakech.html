@@ -568,8 +568,9 @@ footer{padding:40px 0;text-align:center;color:var(--tf);font-size:12.5px;}
 const revealEls = document.querySelectorAll('.reveal');
 const io = new IntersectionObserver((entries)=>{
   entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-},{threshold:0.12});
+},{threshold:0.05});
 revealEls.forEach(el=>io.observe(el));
+setTimeout(()=>{ revealEls.forEach(el=>el.classList.add('in')); }, 900);
 
 // Calculator logic
 const $ = id => document.getElementById(id);
