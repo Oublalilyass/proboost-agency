@@ -458,6 +458,12 @@
       color: var(--ink);
     }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .nav-cta {
       font-size: 12px;
       font-weight: 600;
@@ -467,11 +473,22 @@
       border-radius: var(--r);
       text-decoration: none;
       letter-spacing: .03em;
-      transition: background .2s;
+      transition: background .2s, transform .2s;
+      white-space: nowrap;
     }
 
     .nav-cta:hover {
       background: var(--accent);
+    }
+
+    .nav-cta-direct {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .nav-cta-direct:hover {
+      background: var(--danger);
+      transform: translateY(-1px);
     }
 
     .hbg {
@@ -1870,6 +1887,7 @@
       }
 
       .nav-links,
+      .nav-actions,
       .nav-cta {
         display: none;
       }
@@ -2099,7 +2117,10 @@
       <li><a href="#content">Guide</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a href="https://wa.me/212655956626" class="nav-cta" target="_blank" rel="noopener">Get Free SEO Audit</a>
+    <div class="nav-actions">
+      <a href="https://proboostagency.com/Direct-Booking-Marrakech.html" class="nav-cta nav-cta-direct">Direct Booking Website →</a>
+      <a href="https://wa.me/212655956626" class="nav-cta" target="_blank" rel="noopener">Get Free SEO Audit</a>
+    </div>
     <button class="hbg" id="hbg" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </nav>
   <div class="mob-menu" id="mobMenu">
@@ -2108,6 +2129,7 @@
       <li><a href="#compare" onclick="closeMob()">Comparison</a></li>
       <li><a href="#content" onclick="closeMob()">Guide</a></li>
       <li><a href="#faq" onclick="closeMob()">FAQ</a></li>
+      <li><a href="https://proboostagency.com/Direct-Booking-Marrakech.html" style="color:var(--accent);" onclick="closeMob()">Direct Booking Website →</a></li>
       <li><a href="#lead" onclick="closeMob()">Get SEO Audit</a></li>
     </ul>
   </div>
@@ -2138,8 +2160,8 @@
             GetYourGuide every year — and discover how much you'd keep with direct bookings.</p>
           <div class="hero-ctas">
             <a href="#calculator" class="btn-primary">Calculate My Savings <span class="arrow">→</span></a>
-            <a href="https://wa.me/212655956626" class="btn-outline" target="_blank" rel="noopener">Get Free SEO
-              Audit</a>
+            <a href="https://proboostagency.com/Direct-Booking-Marrakech.html" class="btn-outline" style="border-color:var(--accent);color:var(--accent);">Direct Booking Website →</a>
+            <a href="https://wa.me/212655956626" class="btn-outline" target="_blank" rel="noopener">Get Free SEO Audit</a>
           </div>
           <div class="hero-badges">
             <div class="hero-badge">Free Tool</div>
