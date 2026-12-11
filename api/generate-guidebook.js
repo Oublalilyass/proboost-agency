@@ -1,0 +1,19 @@
+const { createGuidebook } = require('../lib/guidebook-generator');
+
+module.exports = async function handler(req, res) {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+
+  try {
+    const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    const result = await createGuidebook(req.method === 'POST' ? body : req.query);
+    if (!result.ok) {
+      return res.status(result.statusCode || 400).json({ error: result.error });
+    }
+    return res.status(200).json(result);
+  } catch (err) {
+    return res.status(500).json({ error: err.message || 'Erreur lors de la génération du livret.' });
+  }
+};

@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const { analyzeAirbnbUrl } = require('./lib/airbnb-analyzer');
+const { createGuidebook } = require('./lib/guidebook-generator');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -111,6 +112,19 @@ app.all('/api/airbnb-analyze', async (req, res) => {
     return res.json(result);
   } catch (err) {
     return res.status(500).json({ error: err.message || 'Erreur lors de la vérification Airbnb.' });
+  }
+});
+
+app.all('/api/generate-guidebook', async (req, res) => {
+  try {
+    const payload = req.method === 'POST' ? (req.body || {}) : (req.query || {});
+    const result = await createGuidebook(payload);
+    if (!result.ok) {
+      return res.status(result.statusCode || 400).json({ error: result.error });
+    }
+    return res.json(result);
+  } catch (err) {
+    return res.status(500).json({ error: err.message || 'Erreur lors de la génération du livret.' });
   }
 });
 
