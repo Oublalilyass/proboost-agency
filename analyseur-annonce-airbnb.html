@@ -345,12 +345,37 @@
                 </h1>
 
                 <p class="text-base md:text-lg text-slate-300 mb-8 max-w-2xl mx-auto leading-relaxed">
-                    Évaluez vos photos, votre titre SEO, vos avis et votre prix en temps réel — puis appliquez les 3 améliorations prioritaires pour augmenter vos réservations au Maroc, en France et en Espagne.
+                    Collez le lien de votre annonce Airbnb pour la vérifier automatiquement, obtenir votre score sur 100 et découvrir les 3 corrections prioritaires au Maroc, en France et en Espagne.
                 </p>
+
+                <!-- Primary Airbnb URL Verification Bar -->
+                <form id="url-verify-form" onsubmit="event.preventDefault(); verifyAirbnbLink();" class="max-w-3xl mx-auto mb-6 no-print">
+                    <div class="bg-[#111111] border border-[rgba(255,255,255,0.12)] rounded-2xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shadow-2xl">
+                        <div class="flex-1 flex items-center gap-3 px-3">
+                            <i class="fa-solid fa-link text-[#1AACF0] text-sm shrink-0" aria-hidden="true"></i>
+                            <label for="hero-airbnb-url" class="sr-only">Lien de votre annonce Airbnb</label>
+                            <input
+                                type="url"
+                                id="hero-airbnb-url"
+                                placeholder="https://www.airbnb.com/rooms/12345678 (ou .fr / .es)"
+                                class="w-full py-2.5 bg-transparent text-white text-sm placeholder:text-slate-500 focus:outline-none"
+                                oninput="syncUrlInputs(this.value)"
+                            >
+                        </div>
+                        <button
+                            type="submit"
+                            id="btn-verify-url"
+                            class="px-6 py-3 bg-[#1AACF0] hover:bg-[#F03C2E] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2"
+                        >
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Vérifier l'annonce
+                        </button>
+                    </div>
+                    <div id="url-audit-status" class="hidden mt-3 text-left text-xs rounded-xl px-4 py-3 border"></div>
+                </form>
 
                 <!-- GEO Direct Answer Box -->
                 <div class="max-w-3xl mx-auto bg-[#111111]/90 border border-[rgba(255,255,255,0.08)] rounded-2xl p-5 text-left text-sm text-slate-300 leading-relaxed">
-                    <strong class="text-white">Réponse rapide :</strong> Cet outil attribue une note sur 100 points répartie équitablement entre <strong class="text-white">Photos (25 pts)</strong>, <strong class="text-white">Titre &amp; SEO (25 pts)</strong>, <strong class="text-white">Avis (25 pts)</strong> et <strong class="text-white">Prix &amp; Conversion (25 pts)</strong>. Il classe automatiquement les <strong class="text-white">3 corrections les plus rentables</strong> selon votre ville et votre devise (MAD ou EUR).
+                    <strong class="text-white">Réponse rapide :</strong> Collez votre lien Airbnb ci-dessus pour inspecter automatiquement vos <strong class="text-white">Photos (25 pts)</strong>, <strong class="text-white">Titre &amp; SEO (25 pts)</strong>, <strong class="text-white">Avis (25 pts)</strong> et <strong class="text-white">Prix &amp; Conversion (25 pts)</strong>, et obtenez les <strong class="text-white">3 corrections les plus rentables</strong> selon votre marché (MAD ou EUR).
                 </div>
             </div>
         </section>
@@ -402,9 +427,14 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label for="listing-url" class="block text-xs font-semibold text-slate-300 mb-1.5">Lien Airbnb (optionnel)</label>
-                                <input type="url" id="listing-url" placeholder="https://www.airbnb.com/rooms/..." oninput="parseAirbnbUrl(); analyzeListing();" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[rgba(255,255,255,0.1)] rounded-xl text-white text-sm focus:outline-none focus:border-[#1AACF0]">
-                                <p id="url-feedback" class="text-[11px] text-slate-400 mt-1">Collez un lien ou renseignez vos critères ci-dessous.</p>
+                                <label for="listing-url" class="block text-xs font-semibold text-slate-300 mb-1.5">Lien Airbnb analysé</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="url" id="listing-url" placeholder="https://www.airbnb.com/rooms/..." oninput="syncUrlInputs(this.value); parseAirbnbUrl();" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[rgba(255,255,255,0.1)] rounded-xl text-white text-sm focus:outline-none focus:border-[#1AACF0]">
+                                    <button type="button" onclick="verifyAirbnbLink()" class="px-3.5 py-2.5 bg-[#1AACF0] hover:bg-[#F03C2E] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0">
+                                        Vérifier
+                                    </button>
+                                </div>
+                                <p id="url-feedback" class="text-[11px] text-slate-400 mt-1">Collez votre lien en haut ou ajustez vos critères ci-dessous.</p>
                             </div>
                             <div>
                                 <label for="city-select" class="block text-xs font-semibold text-slate-300 mb-1.5">Ville / Zone de comparaison</label>
@@ -559,6 +589,16 @@
                     <div class="print-header items-center justify-between border-b border-slate-300 pb-4 mb-4">
                         <img src="img/logo-proboost-agency.png" alt="ProBoost Agency" style="height:36px;width:auto;">
                         <span class="text-xs text-slate-600">Audit Annonce Airbnb · proboostagency.com</span>
+                    </div>
+
+                    <!-- Verified Listing Summary Card (shown after URL fetch) -->
+                    <div id="verified-listing-card" class="hidden print-card bg-[#111111] border border-[#1AACF0]/40 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                        <img id="verified-cover-img" src="" alt="Aperçu annonce Airbnb" class="hidden w-24 h-20 object-cover rounded-xl shrink-0 border border-[rgba(255,255,255,0.08)]" width="96" height="80" referrerPolicy="no-referrer" onerror="this.classList.add('hidden')">
+                        <div class="flex-1 min-w-0 space-y-1">
+                            <p id="verified-badge-text" class="text-[11px] font-semibold text-[#1AACF0]">Données vérifiées depuis votre lien Airbnb</p>
+                            <h3 id="verified-title-text" class="text-sm font-bold text-white truncate">Annonce Airbnb</h3>
+                            <p id="verified-meta-text" class="text-xs text-slate-300 font-mono-num">—</p>
+                        </div>
                     </div>
 
                     <!-- Overall Score / 100 Card -->
@@ -957,24 +997,148 @@
             analyzeListing();
         }
 
+        function syncUrlInputs(val) {
+            const heroInput = document.getElementById('hero-airbnb-url');
+            const formInput = document.getElementById('listing-url');
+            if (heroInput && heroInput.value !== val) heroInput.value = val;
+            if (formInput && formInput.value !== val) formInput.value = val;
+            parseAirbnbUrl();
+        }
+
+        function setUrlStatus(type, html) {
+            const box = document.getElementById('url-audit-status');
+            if (!box) return;
+            box.classList.remove('hidden');
+            if (type === 'loading') {
+                box.className = 'mt-3 text-left text-xs rounded-xl px-4 py-3 border bg-[#111111] border-[#1AACF0]/40 text-slate-200';
+            } else if (type === 'success') {
+                box.className = 'mt-3 text-left text-xs rounded-xl px-4 py-3 border bg-[#111111] border-[#1AACF0]/40 text-slate-200';
+            } else if (type === 'warn') {
+                box.className = 'mt-3 text-left text-xs rounded-xl px-4 py-3 border bg-[#111111] border-[rgba(255,255,255,0.14)] text-slate-300';
+            } else {
+                box.className = 'mt-3 text-left text-xs rounded-xl px-4 py-3 border bg-[#111111] border-[#F03C2E]/50 text-red-300';
+            }
+            box.innerHTML = html;
+        }
+
+        async function verifyAirbnbLink() {
+            const heroInput = document.getElementById('hero-airbnb-url');
+            const rawUrl = (heroInput?.value || document.getElementById('listing-url')?.value || '').trim();
+            if (!rawUrl) {
+                setUrlStatus('error', 'Veuillez coller un lien d\'annonce Airbnb valide (ex. https://www.airbnb.com/rooms/12345678).');
+                heroInput?.focus();
+                return;
+            }
+
+            syncUrlInputs(rawUrl);
+            const btn = document.getElementById('btn-verify-url');
+            const origBtnHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Vérification...';
+            setUrlStatus('loading', 'Connexion à Airbnb pour vérifier le titre, les photos, les avis et le tarif…');
+
+            try {
+                const res = await fetch('/api/airbnb-analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: rawUrl, cityKey: activeCity })
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    setUrlStatus('error', data.error || 'Lien Airbnb invalide.');
+                    return;
+                }
+
+                if (data.blocked || !data.verified) {
+                    document.getElementById('verified-listing-card').classList.add('hidden');
+                    setUrlStatus(
+                        'warn',
+                        `<strong class="text-white">Vérification restreinte par Airbnb :</strong> ${data.reason || 'Airbnb bloque la lecture directe depuis le serveur pour ce lien.'} Complétez ou ajustez vos 4 critères ci-dessous pour obtenir immédiatement votre score sur 100 et vos 3 corrections.`
+                    );
+                    document.getElementById('analyseur').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    return;
+                }
+
+                const ext = data.extracted || {};
+                const cityKey = ext.cityKey && CITY_DATA[ext.cityKey] ? ext.cityKey : activeCity;
+                activeCity = cityKey;
+                const cityCfg = CITY_DATA[cityKey];
+                updateCountryButtons(cityCfg.country);
+                document.getElementById('city-select').value = cityKey;
+                document.querySelectorAll('.cur-sym').forEach(el => { el.textContent = ext.currency || cityCfg.currency; });
+                document.getElementById('active-city-label').textContent = `${ext.cityName || cityCfg.label} · Médiane ${cityCfg.median} ${cityCfg.currency}`;
+                document.getElementById('price-benchmark-hint').textContent = `Repère ${cityCfg.label} : ~${cityCfg.median} ${cityCfg.currency}/nuit`;
+
+                // Populate form inputs from verified listing data
+                if (ext.listingTitle) document.getElementById('listing-title').value = ext.listingTitle;
+                if (ext.photoCount) document.getElementById('photo-count').value = Math.min(50, Math.max(1, ext.photoCount));
+                document.getElementById('photo-pro').checked = Boolean(ext.coverImage);
+                document.getElementById('photo-captions').checked = (ext.captionedPhotos || 0) >= 4;
+                document.getElementById('photo-lifestyle').checked = (ext.photoCount || 0) >= 18;
+                document.getElementById('desc-complete').checked = (ext.description || '').length >= 80;
+                document.getElementById('amenities-work').checked = Boolean(ext.hasAmenitiesKeywords);
+                if (ext.rating) document.getElementById('review-rating').value = ext.rating.toFixed(2);
+                if (ext.reviewCount !== null && ext.reviewCount !== undefined) document.getElementById('review-count').value = ext.reviewCount;
+                document.getElementById('badge-superhost').checked = Boolean(ext.isSuperhost || ext.isGuestFavorite);
+                document.getElementById('instant-book').checked = Boolean(ext.instantBook);
+                if (ext.price) {
+                    document.getElementById('nightly-price').value = Math.round(ext.price);
+                    document.getElementById('cleaning-fee').value = Math.round(ext.price * 0.28);
+                }
+
+                // Show Verified Card
+                const card = document.getElementById('verified-listing-card');
+                const imgEl = document.getElementById('verified-cover-img');
+                if (ext.coverImage) {
+                    imgEl.src = ext.coverImage;
+                    imgEl.classList.remove('hidden');
+                } else {
+                    imgEl.classList.add('hidden');
+                }
+                document.getElementById('verified-title-text').textContent = ext.listingTitle || `Annonce Airbnb #${data.roomId || ''}`;
+                const metaParts = [
+                    ext.cityName || cityCfg.label,
+                    ext.photoCount ? `${ext.photoCount} photos` : null,
+                    ext.rating ? `★ ${ext.rating.toFixed(2)}` : null,
+                    ext.reviewCount !== null && ext.reviewCount !== undefined ? `${ext.reviewCount} avis` : null,
+                    ext.price ? `${Math.round(ext.price)} ${ext.currency || cityCfg.currency}/nuit` : 'Prix à confirmer'
+                ].filter(Boolean);
+                document.getElementById('verified-meta-text').textContent = metaParts.join(' · ');
+                card.classList.remove('hidden');
+
+                analyzeListing();
+                setUrlStatus(
+                    'success',
+                    `<strong class="text-white">Annonce vérifiée :</strong> ${ext.listingTitle || 'Fiche Airbnb'} — Score calculé ci-dessous avec vos 3 corrections prioritaires.`
+                );
+                document.getElementById('analyseur').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } catch (err) {
+                setUrlStatus('warn', "Impossible de joindre l'annonce automatiquement. Utilisez le formulaire ci-dessous pour calculer votre score sur 100.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origBtnHtml;
+            }
+        }
+
         function parseAirbnbUrl() {
             const raw = (document.getElementById('listing-url').value || '').trim();
             const feedback = document.getElementById('url-feedback');
             const note = document.getElementById('url-detected-note');
 
             if (!raw) {
-                feedback.textContent = 'Collez un lien ou renseignez vos critères ci-dessous.';
+                feedback.textContent = 'Collez votre lien en haut ou ajustez vos critères ci-dessous.';
                 note.classList.add('hidden');
                 return;
             }
 
             const match = raw.match(/airbnb\.[a-z.]+\/(?:h\/|rooms\/)([a-zA-Z0-9_-]+)/i);
             if (match && match[1]) {
-                feedback.textContent = `Annonce détectée (#${match[1]}) — ajustez vos métriques pour le score exact.`;
+                feedback.textContent = `Annonce #${match[1]} prête — cliquez sur « Vérifier l'annonce ».`;
                 note.textContent = `Référence analysée : airbnb/rooms/${match[1]}`;
                 note.classList.remove('hidden');
             } else {
-                feedback.textContent = 'Lien enregistré — complétez les 4 piliers ci-dessous pour le score.';
+                feedback.textContent = 'Lien enregistré — cliquez sur « Vérifier l\'annonce ».';
                 note.classList.add('hidden');
             }
         }
@@ -1233,9 +1397,21 @@
                 document.getElementById(`pillar-${key}-state`).textContent = st.label;
             });
 
-            // Sort Fixes by gain descending and pick Top 3
+            // Sort Fixes by gain descending and pick Top 3 across distinct pillars first
             fixes.sort((a, b) => b.gain - a.gain);
-            const top3 = fixes.slice(0, 3);
+            const top3 = [];
+            const usedPillars = new Set();
+            for (const fix of fixes) {
+                if (!usedPillars.has(fix.pillar)) {
+                    top3.push(fix);
+                    usedPillars.add(fix.pillar);
+                }
+                if (top3.length === 3) break;
+            }
+            for (const fix of fixes) {
+                if (top3.length === 3) break;
+                if (!top3.includes(fix)) top3.push(fix);
+            }
             if (top3.length === 0) {
                 top3.push({
                     pillar: 'Croissance',

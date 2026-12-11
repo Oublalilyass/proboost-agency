@@ -2,6 +2,7 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const { analyzeAirbnbUrl } = require('./lib/airbnb-analyzer');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -97,6 +98,20 @@ app.post('/lead.php', (req, res) => {
     return res.status(400).json({ error: 'Missing required fields or consent.' });
   }
   return res.json({ success: true, message: 'Lead successfully captured.' });
+});
+
+app.all('/api/airbnb-analyze', async (req, res) => {
+  try {
+    const url = req.method === 'POST' ? req.body?.url : req.query?.url;
+    const cityKey = (req.method === 'POST' ? req.body?.cityKey : req.query?.cityKey) || 'marrakech';
+    const result = await analyzeAirbnbUrl(url, cityKey);
+    if (!result.ok) {
+      return res.status(result.statusCode || 400).json({ error: result.error });
+    }
+    return res.json(result);
+  } catch (err) {
+    return res.status(500).json({ error: err.message || 'Erreur lors de la vérification Airbnb.' });
+  }
 });
 
 

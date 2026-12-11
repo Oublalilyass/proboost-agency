@@ -2,6 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "builds": [
+    { "src": "api/*.js", "use": "@vercel/node" },
     { "src": "img/**", "use": "@vercel/static" },
     { "src": "en/**", "use": "@vercel/static" },
     { "src": "*.html", "use": "@vercel/static" },
@@ -10,6 +11,10 @@
     { "src": "*.txt", "use": "@vercel/static" }
   ],
   "routes": [
+    {
+      "src": "^/api/(.*)$",
+      "dest": "/api/$1.js"
+    },
     {
       "src": "^/img/(.*)$",
       "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
