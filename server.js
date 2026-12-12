@@ -7,6 +7,7 @@ const { createGuidebook } = require('./lib/guidebook-generator');
 const auditHandler = require('./api/audit');
 const leadHandler = require('./api/lead');
 const extractHandler = require('./api/extract');
+const generateListingHandler = require('./api/generate-listing');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -25,6 +26,7 @@ app.all('/lead.php', leadHandler);
 app.all('/api/lead', leadHandler);
 
 app.all('/api/extract', extractHandler);
+app.all('/api/generate-listing', generateListingHandler);
 
 app.all('/api/airbnb-analyze', async (req, res) => {
   try {
